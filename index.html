@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘 뭐 입지</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="오늘 뭐 입지">
+<meta name="theme-color" content="#1f5a85">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow" id="where">서울</p>
+      <h1>오늘 뭐 입지</h1>
+    </div>
+    <div class="place">
+      <button class="btn" id="geo" type="button">내 위치 날씨</button>
+      <select id="city" aria-label="도시 선택"></select>
+    </div>
+  </header>
+  <p class="status" id="status" role="status"></p>
+
+  <div class="tabs" id="days" role="tablist" aria-label="날짜 선택"></div>
+
+  <section class="wx" aria-live="polite" aria-label="날씨 요약">
+    <div class="wx-main">
+      <div class="glyph" id="glyph" aria-hidden="true"></div>
+      <div class="hi"><b id="hi">11</b><sup>°</sup></div>
+    </div>
+    <dl class="stats">
+      <div><dt>최저</dt><dd id="lo"></dd></div>
+      <div><dt>강수확률</dt><dd id="pop"></dd></div>
+      <div><dt>바람</dt><dd id="wind"></dd></div>
+      <div><dt>옷 기준</dt><dd id="ref"></dd></div>
+    </dl>
+    <p class="cond"><span id="condLabel"></span><span class="src" id="src"></span></p>
+  </section>
+
+  <section class="events" aria-labelledby="evLab">
+    <h2 id="evLab">어떤 일정이에요?</h2>
+    <div class="chips" id="events" role="radiogroup" aria-labelledby="evLab"></div>
+  </section>
+
+  <section class="look" aria-live="polite">
+    <h2 id="lookTitle">출근 착장</h2>
+    <p class="say" id="say"></p>
+    <ul class="items" id="items"></ul>
+    <div class="notes" id="notes"></div>
+    <div class="bar"><button class="btn ghost" id="copy" type="button">추천 문장 복사</button></div>
+  </section>
+
+  <details class="manual" id="manual">
+    <summary>날씨 직접 입력 · 체감 설정</summary>
+    <div class="ctl">
+      <div class="row"><label for="hiR">최고기온</label><input id="hiR" type="range" min="-15" max="40" step="1"><output id="hiO"></output></div>
+      <div class="row"><label for="loR">최저기온</label><input id="loR" type="range" min="-15" max="40" step="1"><output id="loO"></output></div>
+      <div class="row"><label for="windR">바람</label><input id="windR" type="range" min="0" max="60" step="1"><output id="windO"></output></div>
+      <div class="row"><label for="popR">강수확률</label><input id="popR" type="range" min="0" max="100" step="10"><output id="popO"></output></div>
+      <div class="field"><span class="lab" id="condLab">날씨</span><div class="seg" id="conds" role="group" aria-labelledby="condLab"></div></div>
+      <div class="field"><span class="lab" id="sensLab">나는 주변 사람들보다</span><div class="seg" id="sens" role="group" aria-labelledby="sensLab"></div></div>
+    </div>
+  </details>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
