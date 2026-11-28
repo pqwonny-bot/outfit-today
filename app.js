@@ -326,7 +326,7 @@
     });
     $("fig").innerHTML = figure(r.items, d.cond === "rain" || d.cond === "storm");
     var pick = function (slot) { var m = r.items.filter(function (i) { return i.slot === slot && i.col; })[0]; return m ? m.col[0].replace(/ 데님| 레인부츠/g, "") + " " + short(m.nm) : ""; };
-    var lookQ = [pick("겉옷") || pick("상의"), pick("하의"), EVQ[ev.id]].filter(Boolean).join(" ");
+    var lookQ = [pick("겉옷") || pick("상의"), EVQ[ev.id]].filter(Boolean).join(" ");
     $("photo").href = imgSearch(lookQ);
     var nb = $("notes"); nb.textContent = "";
     if (r.notes.length) { var n = el("div", "note"); n.appendChild(el("h3", null, "참고")); var u = el("ul"); r.notes.forEach(function (t) { u.appendChild(el("li", null, t)); }); n.appendChild(u); nb.appendChild(n); }
