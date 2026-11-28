@@ -142,3 +142,11 @@ input[type="range"] { width: 100%; min-width: 0; accent-color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
   .btn, .chips button, .seg button, .tabs button { transition: background-color .15s, color .15s, border-color .15s; }
 }
+
+.lookhead { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 14px; align-items: center; }
+.lookhead > div:first-child { display: flex; flex-direction: column; gap: 14px; }
+.fig svg { width: 100%; height: auto; display: block; }
+.col { display: flex; align-items: center; gap: 6px; font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; flex-wrap: wrap; }
+.dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(128,128,128,.5); flex: none; }
+a.pic { color: var(--accent); font-weight: 700; }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }

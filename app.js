@@ -168,8 +168,73 @@
     if (ev.id === "interview") { notes.push("무채색·네이비로 통일하면 가장 안전해요."); avoid.push("튀는 색 · 큰 로고", wet ? "젖은 신발로 입장하기 (여분 양말 챙기기)" : "구겨진 셔츠"); }
     if (ev.id === "workout") { notes.push("운동 후 갈아입을 마른 상의를 챙기세요."); avoid.push("면 소재 (땀에 젖으면 식어요)"); if (wet || snow) notes.push("야외 운동은 미끄러우니 실내 운동으로 바꾸는 것도 방법이에요."); }
     if (ev.id === "outing") { notes.push("가벼운 크로스백과 보조배터리, 겹쳐 입기 좋은 얇은 옷이 유용해요."); avoid.push("새 신발", "굽 높은 신발"); }
+    var cx = { b: b, st: st, id: ev.id, wet: wet, snow: snow };
+    items.forEach(function (it) { if (!it.none) it.col = colorOf(it.slot, cx); });
     return { items: items, notes: notes, avoid: avoid, ref: ref, band: b };
   }
+
+
+  /* ---------- 색상 ---------- */
+  var K = {
+    navy: ["네이비", "#1F2A44"], char: ["차콜", "#3A3F47"], blk: ["블랙", "#1B1B1B"], bei: ["베이지", "#C9B08B"],
+    wht: ["화이트", "#F4F1EA"], lbl: ["라이트블루", "#BCD1E6"], dbr: ["다크브라운", "#4E3424"], mbr: ["브라운", "#6B4A32"],
+    khk: ["카키", "#6E6B44"], ivy: ["아이보리", "#EDE6D6"], den: ["인디고 데님", "#3E5C86"], lden: ["연청 데님", "#8FAAC9"],
+    gry: ["라이트그레이", "#C9CCD1"], mgy: ["그레이", "#8A8F96"], kch: ["치노 베이지", "#CBB99A"], lbe: ["라이트 베이지", "#D8CBB0"],
+    bur: ["버건디", "#7A2E3A"], grn: ["포레스트 그린", "#2F4A3A"], sw: ["화이트", "#EDEDED"]
+  };
+  function colorOf(slot, c) {
+    var b = c.b, st = c.st, id = c.id, wet = c.wet, snow = c.snow, k = K, r;
+    if (slot === "겉옷") {
+      if (id === "formal" || id === "interview") return k.navy;
+      if (wet) return b <= 2 ? k.char : (b >= 6 ? k.lbl : (st === 0 ? k.navy : (st === 1 ? k.khk : k.navy)));
+      if (b <= 2) return st === 0 ? k.char : (st === 1 ? k.blk : k.navy);
+      if (b === 3) return st === 0 ? k.bei : (st === 1 ? k.dbr : k.navy);
+      if (b === 4) return st === 0 ? k.navy : (st === 1 ? k.lden : k.gry);
+      return st === 0 ? k.gry : k.lbl;
+    }
+    if (slot === "상의") {
+      if (id === "formal" || id === "interview") return k.wht;
+      if (b <= 2) return st === 0 ? k.ivy : (st === 1 ? k.mgy : k.blk);
+      if (b === 3) return st === 0 ? k.lbl : (st === 1 ? k.ivy : k.wht);
+      if (b >= 6 && st === 0) return k.lbl;
+      return st === 1 && b >= 5 ? k.lbl : k.wht;
+    }
+    if (slot === "하의") {
+      if (id === "formal" || id === "interview") return k.navy;
+      if (st === 2) return k.blk;
+      if (st === 0) return b <= 3 ? k.char : (b === 4 ? k.kch : (b === 5 ? k.kch : k.lbe));
+      return b <= 4 ? k.den : (b === 5 ? k.lden : k.kch);
+    }
+    if (slot === "신발") {
+      if (wet || snow) { if (id === "casual" || id === "outing") return k.grn; return k.blk; }
+      if (id === "formal" || id === "interview") return k.blk;
+      if (st === 2) return k.sw;
+      if (st === 0) return b <= 2 ? k.blk : (b === 3 ? k.dbr : k.mbr);
+      return b <= 2 ? k.blk : k.sw;
+    }
+    if (wet) return k.navy;
+    if (snow || b <= 2) return k.bur;
+    if (b === 3) return k.mgy;
+    return k.blk;
+  }
+  function figure(items, wet) {
+    var col = {}; items.forEach(function (i) { if (i.col) col[i.slot] = i.col[1]; });
+    var top = col["상의"] || "#F4F1EA", out = col["겉옷"], bot = col["하의"] || "#3A3F47", sh = col["신발"] || "#1B1B1B", um = col["소품"] || "#1F2A44";
+    var st = ' stroke="rgba(0,0,0,.28)" stroke-width="1" stroke-linejoin="round"';
+    var g = '<circle cx="60" cy="22" r="13" fill="#D9C3AE"' + st + '/>';
+    g += '<path d="M60 35v8" stroke="#D9C3AE" stroke-width="8"/>';
+    g += '<path d="M40 45h40l5 75H35z" fill="' + top + '"' + st + '/>';
+    g += '<path d="M35 45L22 118l11 3 9-52zM85 45l13 73-11 3-9-52z" fill="' + (out || top) + '"' + st + '/>';
+    g += '<path d="M40 118h20l-2 92H42zM60 118h20l-2 92H62z" fill="' + bot + '"' + st + '/>';
+    if (out) g += '<path d="M33 45l16 0 5 118H27zM87 45l-16 0-5 118h27z" fill="' + out + '"' + st + '/>';
+    g += '<path d="M36 208h22l3 16H32zM62 208h22l4 16H59z" fill="' + sh + '"' + st + '/>';
+    var u = "";
+    if (wet) u = '<path d="M8 36Q60 -14 112 36Z" fill="' + um + '"' + st + '/><path d="M60 24v-22" stroke="#6b6b6b" stroke-width="2"/>';
+    return '<svg viewBox="0 ' + (wet ? 0 : 20) + ' 120 ' + (wet ? 270 : 250) + '" role="img" aria-label="추천 착장 일러스트">' + u + '<g transform="translate(0,28)">' + g + '</g></svg>';
+  }
+  function lum(hex) { var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return (0.299 * r + 0.587 * g + 0.114 * b) / 255; }
+  function imgSearch(q) { return "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(q); }
+  function clean(t) { return t.replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim(); }
 
   /* ---------- 렌더 ---------- */
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -208,10 +273,20 @@
     r.items.forEach(function (it) {
       var li = el("li", it.none ? "none" : "");
       var tile = el("div", "tile"); tile.innerHTML = SLOT_ICON[it.ico];
+      if (it.col) { tile.style.background = it.col[1]; tile.style.color = lum(it.col[1]) > 0.55 ? "#16201c" : "#ffffff"; tile.style.border = "1px solid rgba(128,128,128,.35)"; }
       var tx = el("div"); tx.appendChild(el("div", "slot", it.slot)); tx.appendChild(el("div", "nm", it.nm));
+      if (it.col) {
+        var cl = el("div", "col"); var dot = el("i", "dot"); dot.style.background = it.col[1]; cl.appendChild(dot);
+        cl.appendChild(document.createTextNode(it.col[0] + " " + it.col[1] + " · "));
+        var a = el("a", "pic", "사진"); a.href = imgSearch(it.col[0] + " " + clean(it.nm) + " 코디"); a.target = "_blank"; a.rel = "noopener noreferrer";
+        cl.appendChild(a); tx.appendChild(cl);
+      }
       if (it.why) tx.appendChild(el("div", "why", it.why));
       li.appendChild(tile); li.appendChild(tx); ul.appendChild(li);
     });
+    $("fig").innerHTML = figure(r.items, d.cond === "rain" || d.cond === "storm");
+    var lookQ = ev.label + " " + r.items.filter(function (i) { return i.col && i.slot !== "소품"; }).map(function (i) { return i.col[0] + " " + clean(i.nm); }).join(" ") + " 코디 룩북";
+    $("photo").href = imgSearch(lookQ);
     var nb = $("notes"); nb.textContent = "";
     if (r.notes.length) { var n = el("div", "note"); n.appendChild(el("h3", null, "참고")); var u = el("ul"); r.notes.forEach(function (t) { u.appendChild(el("li", null, t)); }); n.appendChild(u); nb.appendChild(n); }
     if (r.avoid.length) { var a = el("div", "note avoid"); a.appendChild(el("h3", null, "피하면 좋은 것")); var u2 = el("ul"); r.avoid.forEach(function (t) { u2.appendChild(el("li", null, t)); }); a.appendChild(u2); nb.appendChild(a); }
