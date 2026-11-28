@@ -274,6 +274,20 @@
   function imgSearch(q) { return "https://www.pinterest.com/search/pins/?q=" + encodeURIComponent(q); }
   function short(t) { return t.replace(/방수 처리된 |방수 /g, "").replace(/\(.*?\)/g, "").split(/[·+]/)[0].replace(/\s+/g, " ").trim(); }
   var EVQ = { biz: "출근룩", date: "데이트룩", formal: "하객룩", interview: "면접룩", outing: "여행 코디", casual: "주말 데일리룩", workout: "운동복 코디" };
+  var EN_ITEM = [
+    [/트렌치/, "trench coat"], [/레인코트|레인재킷|우비/, "raincoat"], [/수트 재킷/, "suit jacket"], [/블레이저/, "blazer"], [/가디건/, "cardigan"],
+    [/패딩|푸퍼/, "puffer jacket"], [/데님 재킷/, "denim jacket"], [/가죽|항공/, "leather jacket"], [/바람막이/, "windbreaker"], [/플리스/, "fleece jacket"],
+    [/코트/, "wool coat"], [/러닝 재킷|재킷/, "jacket"], [/셔츠 \+ 니트|셔츠 · 얇은 니트/, "shirt and knit sweater"], [/터틀넥/, "turtleneck sweater"],
+    [/드레스 셔츠/, "dress shirt"], [/셔츠/, "button up shirt"], [/폴로/, "polo shirt"], [/니트/, "knit sweater"], [/맨투맨|후디/, "sweatshirt"], [/반팔|티/, "t-shirt"],
+    [/수트 팬츠|수트\)?/, "suit trousers"], [/슬랙스/, "trousers"], [/데님|청|코듀로이/, "jeans"], [/치노/, "chinos"], [/조거/, "joggers"], [/레깅스/, "leggings"],
+    [/반바지|쇼츠/, "shorts"], [/트레이닝/, "track pants"], [/첼시부츠/, "chelsea boots"], [/레인부츠|장화/, "rain boots"], [/워커/, "combat boots"], [/부츠/, "boots"],
+    [/러닝화/, "running shoes"], [/스니커즈/, "sneakers"], [/샌들/, "sandals"], [/옥스포드/, "oxford shoes"], [/로퍼/, "loafers"], [/더비|구두/, "derby shoes"],
+    [/우산/, "umbrella"], [/목도리/, "scarf"], [/선글라스/, "sunglasses"]
+  ];
+  var EN_COL = { "네이비": "navy", "차콜": "charcoal", "블랙": "black", "베이지": "beige", "화이트": "white", "라이트블루": "light blue", "다크브라운": "dark brown", "브라운": "brown", "카키": "khaki", "아이보리": "ivory", "인디고 데님": "indigo", "연청 데님": "light wash", "라이트그레이": "light gray", "그레이": "gray", "치노 베이지": "beige", "라이트 베이지": "beige", "버건디": "burgundy", "포레스트 그린": "forest green" };
+  var EN_EV = { biz: "business casual outfit", date: "date night outfit", formal: "wedding guest outfit", interview: "interview outfit", outing: "travel outfit", casual: "casual weekend outfit", workout: "workout outfit" };
+  function enItem(nm) { for (var i = 0; i < EN_ITEM.length; i++) if (EN_ITEM[i][0].test(nm)) return EN_ITEM[i][1]; return ""; }
+  function enQ(col, nm) { return ((EN_COL[col] || "") + " " + enItem(nm)).trim(); }
   function clean(t) { return t.replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim(); }
 
   /* ---------- 렌더 ---------- */
@@ -318,15 +332,15 @@
       if (it.col) {
         var cl = el("div", "col"); var dot = el("i", "dot"); dot.style.background = it.col[1]; cl.appendChild(dot);
         cl.appendChild(document.createTextNode(it.col[0] + " " + it.col[1] + " · "));
-        var a = el("a", "pic", "핀 보기"); a.href = imgSearch(it.col[0] + " " + short(it.nm) + " 코디"); a.target = "_blank"; a.rel = "noopener noreferrer";
+        var a = el("a", "pic", "핀 보기"); a.href = imgSearch((enQ(it.col[0], it.nm) || it.col[0] + " " + short(it.nm)) + " outfit"); a.target = "_blank"; a.rel = "noopener noreferrer";
         cl.appendChild(a); tx.appendChild(cl);
       }
       if (it.why) tx.appendChild(el("div", "why", it.why));
       li.appendChild(tile); li.appendChild(tx); ul.appendChild(li);
     });
     $("fig").innerHTML = figure(r.items, d.cond === "rain" || d.cond === "storm");
-    var pick = function (slot) { var m = r.items.filter(function (i) { return i.slot === slot && i.col; })[0]; return m ? m.col[0].replace(/ 데님| 레인부츠/g, "") + " " + short(m.nm) : ""; };
-    var lookQ = [pick("겉옷") || pick("상의"), EVQ[ev.id]].filter(Boolean).join(" ");
+    var pk = function (slot) { var m = r.items.filter(function (i) { return i.slot === slot && i.col; })[0]; return m ? enQ(m.col[0], m.nm) : ""; };
+    var lookQ = [pk("겉옷") || pk("상의"), EN_EV[ev.id]].filter(Boolean).join(" ");
     $("photo").href = imgSearch(lookQ);
     var nb = $("notes"); nb.textContent = "";
     if (r.notes.length) { var n = el("div", "note"); n.appendChild(el("h3", null, "참고")); var u = el("ul"); r.notes.forEach(function (t) { u.appendChild(el("li", null, t)); }); n.appendChild(u); nb.appendChild(n); }
