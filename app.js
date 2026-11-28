@@ -271,7 +271,7 @@
     return '<svg viewBox="0 ' + (wet ? 0 : 22) + ' 120 ' + (wet ? 282 : 240) + '" role="img" aria-label="추천 착장 일러스트">' + u + '<g transform="translate(0 ' + (wet ? 26 : 6) + ')">' + g + '</g></svg>';
   }
   function lum(hex) { var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return (0.299 * r + 0.587 * g + 0.114 * b) / 255; }
-  function imgSearch(q) { return "https://www.pinterest.com/search/pins/?q=" + encodeURIComponent(q); }
+  function imgSearch(q) { return "https://www.pinterest.com/search/pins/?q=" + encodeURIComponent(q) + "&rs=typed"; }
   function short(t) { return t.replace(/방수 처리된 |방수 /g, "").replace(/\(.*?\)/g, "").split(/[·+]/)[0].replace(/\s+/g, " ").trim(); }
   var EVQ = { biz: "출근룩", date: "데이트룩", formal: "하객룩", interview: "면접룩", outing: "여행 코디", casual: "주말 데일리룩", workout: "운동복 코디" };
   var EN_ITEM = [
