@@ -272,6 +272,8 @@
   }
   function lum(hex) { var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return (0.299 * r + 0.587 * g + 0.114 * b) / 255; }
   function imgSearch(q) { return "https://www.pinterest.com/search/pins/?q=" + encodeURIComponent(q); }
+  function short(t) { return t.replace(/방수 처리된 |방수 /g, "").replace(/\(.*?\)/g, "").split(/[·+]/)[0].replace(/\s+/g, " ").trim(); }
+  var EVQ = { biz: "출근룩", date: "데이트룩", formal: "하객룩", interview: "면접룩", outing: "여행 코디", casual: "주말 데일리룩", workout: "운동복 코디" };
   function clean(t) { return t.replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim(); }
 
   /* ---------- 렌더 ---------- */
@@ -316,14 +318,15 @@
       if (it.col) {
         var cl = el("div", "col"); var dot = el("i", "dot"); dot.style.background = it.col[1]; cl.appendChild(dot);
         cl.appendChild(document.createTextNode(it.col[0] + " " + it.col[1] + " · "));
-        var a = el("a", "pic", "핀 보기"); a.href = imgSearch(it.col[0] + " " + clean(it.nm) + " 코디"); a.target = "_blank"; a.rel = "noopener noreferrer";
+        var a = el("a", "pic", "핀 보기"); a.href = imgSearch(it.col[0] + " " + short(it.nm) + " 코디"); a.target = "_blank"; a.rel = "noopener noreferrer";
         cl.appendChild(a); tx.appendChild(cl);
       }
       if (it.why) tx.appendChild(el("div", "why", it.why));
       li.appendChild(tile); li.appendChild(tx); ul.appendChild(li);
     });
     $("fig").innerHTML = figure(r.items, d.cond === "rain" || d.cond === "storm");
-    var lookQ = ev.label + " " + r.items.filter(function (i) { return i.col && i.slot !== "소품"; }).map(function (i) { return i.col[0] + " " + clean(i.nm); }).join(" ") + " 코디 룩북";
+    var pick = function (slot) { var m = r.items.filter(function (i) { return i.slot === slot && i.col; })[0]; return m ? m.col[0].replace(/ 데님| 레인부츠/g, "") + " " + short(m.nm) : ""; };
+    var lookQ = [pick("겉옷") || pick("상의"), pick("하의"), EVQ[ev.id]].filter(Boolean).join(" ");
     $("photo").href = imgSearch(lookQ);
     var nb = $("notes"); nb.textContent = "";
     if (r.notes.length) { var n = el("div", "note"); n.appendChild(el("h3", null, "참고")); var u = el("ul"); r.notes.forEach(function (t) { u.appendChild(el("li", null, t)); }); n.appendChild(u); nb.appendChild(n); }
