@@ -143,7 +143,7 @@ input[type="range"] { width: 100%; min-width: 0; accent-color: var(--accent); }
   .btn, .chips button, .seg button, .tabs button { transition: background-color .15s, color .15s, border-color .15s; }
 }
 
-.lookhead { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 14px; align-items: center; }
+.lookhead { display: grid; grid-template-columns: minmax(0, 1fr) 104px; gap: 14px; align-items: center; }
 .lookhead > div:first-child { display: flex; flex-direction: column; gap: 14px; }
 .fig svg { width: 100%; height: auto; display: block; }
 .col { display: flex; align-items: center; gap: 6px; font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; flex-wrap: wrap; }

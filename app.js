@@ -218,22 +218,60 @@
     return k.blk;
   }
   function figure(items, wet) {
-    var col = {}; items.forEach(function (i) { if (i.col) col[i.slot] = i.col[1]; });
-    var top = col["상의"] || "#F4F1EA", out = col["겉옷"], bot = col["하의"] || "#3A3F47", sh = col["신발"] || "#1B1B1B", um = col["소품"] || "#1F2A44";
-    var st = ' stroke="rgba(0,0,0,.28)" stroke-width="1" stroke-linejoin="round"';
-    var g = '<circle cx="60" cy="22" r="13" fill="#D9C3AE"' + st + '/>';
-    g += '<path d="M60 35v8" stroke="#D9C3AE" stroke-width="8"/>';
-    g += '<path d="M40 45h40l5 75H35z" fill="' + top + '"' + st + '/>';
-    g += '<path d="M35 45L22 118l11 3 9-52zM85 45l13 73-11 3-9-52z" fill="' + (out || top) + '"' + st + '/>';
-    g += '<path d="M40 118h20l-2 92H42zM60 118h20l-2 92H62z" fill="' + bot + '"' + st + '/>';
-    if (out) g += '<path d="M33 45l16 0 5 118H27zM87 45l-16 0-5 118h27z" fill="' + out + '"' + st + '/>';
-    g += '<path d="M36 208h22l3 16H32zM62 208h22l4 16H59z" fill="' + sh + '"' + st + '/>';
+    var by = {}; items.forEach(function (i) { by[i.slot] = i; });
+    function hex(slot, d) { return by[slot] && by[slot].col ? by[slot].col[1] : d; }
+    function nm(slot) { return by[slot] && !by[slot].none ? by[slot].nm : ""; }
+    var top = hex("상의", "#F4F1EA"), outC = by["겉옷"] && by["겉옷"].col ? by["겉옷"].col[1] : null, bot = hex("하의", "#3A3F47"), sh = hex("신발", "#1B1B1B"), um = hex("소품", "#1F2A44");
+    var oN = nm("겉옷"), bN = nm("하의"), sN = nm("신발");
+    var oK = !outC ? "" : /트렌치|레인코트/.test(oN) ? "trench" : /패딩|푸퍼/.test(oN) ? "puffer" : /블레이저/.test(oN) || /수트 재킷/.test(oN) ? "blazer" : /가디건/.test(oN) ? "cardi" : /코트/.test(oN) ? "coat" : "jacket";
+    var bK = /반바지|쇼츠/.test(bN) ? "shorts" : /레깅스/.test(bN) ? "leggings" : /조거|트레이닝/.test(bN) ? "jogger" : /데님|코듀로이|청/.test(bN) ? "jeans" : "slacks";
+    var sK = /부츠|워커/.test(sN) ? "boots" : /스니커즈|러닝화/.test(sN) ? "sneaker" : /샌들/.test(sN) ? "sandal" : "dress";
+    var ln = ' stroke="rgba(0,0,0,.3)" stroke-width=".9" stroke-linejoin="round" stroke-linecap="round"';
+    var skin = "#D9C3AE", dk = "rgba(0,0,0,.28)";
+    function P(d, fill, extra) { return '<path d="' + d + '" fill="' + fill + '"' + ln + (extra || "") + '/>'; }
+    function M(d, fill, extra) { return P(d, fill, extra) + '<g transform="translate(120 0) scale(-1 1)">' + P(d, fill, extra) + '</g>'; }
+    var g = '<ellipse cx="60" cy="249" rx="30" ry="3.5" fill="rgba(0,0,0,.12)"/>';
+    /* 다리 */
+    var legEnd = sK === "boots" ? 214 : 236;
+    if (bK === "shorts") { g += M("M46 236L58 236L58 168L45 168Z", skin); }
+    else if (bK === "leggings") { g += M("M45 124L60 124L58 236L47 236Z", bot); }
+    else if (bK === "jogger") { g += M("M41 124L60 124L59 214Q58 224 52 224L46 224Q43 224 43 214Z", bot); g += M("M43 222H58", "none", ' stroke="' + dk + '" stroke-width="3"'); g += M("M46 224L58 224L58 236L47 236Z", skin); }
+    else if (bK === "jeans") { g += M("M40 124L60 124L59 " + legEnd + "L43 " + legEnd + "Z", bot); }
+    else { g += M("M41 124L60 124L58.5 " + legEnd + "L45 " + legEnd + "Z", bot); g += M("M52 130L52 " + (legEnd - 4), "none", ' stroke="' + dk + '" stroke-width=".8"'); }
+    if (bK === "shorts") g += M("M41 124L60 124L61 172L40 172Z", bot);
+    /* 신발 */
+    if (sK === "boots") g += M("M43 206L58 206L58 244L35 244Q33 238 43 234Z", sh) + M("M35 244H58", "none", ' stroke="' + dk + '" stroke-width="2"');
+    else if (sK === "sneaker") g += M("M42 233L58 233L58 243L35 243Q33 237 42 233Z", sh) + M("M34 244.5H58", "none", ' stroke="#fff" stroke-width="2.6"') + M("M34 244.5H58", "none", ' stroke="' + dk + '" stroke-width=".6" transform="translate(0 1.4)"');
+    else if (sK === "sandal") g += M("M42 238L58 238L58 243L36 243Z", sh);
+    else g += M("M43 233L58 233L58 243L33 243Q33 236 43 233Z", sh) + M("M33 244H58", "none", ' stroke="' + dk + '" stroke-width="1.6"');
+    /* 상의와 몸통 */
+    g += P("M38 46Q60 39 82 46L80 126L40 126Z", top);
+    g += M("M38 46L25 120L34 122L45 68Z", outC ? outC : top);
+    g += P("M52 44L60 58L68 44Z", top, ' opacity=".9"');
+    /* 겉옷 */
+    if (oK) {
+      var len = oK === "trench" || oK === "coat" ? 182 : oK === "puffer" ? 142 : 134, fl = oK === "trench" || oK === "coat" ? 8 : oK === "puffer" ? 2 : 0;
+      g += M("M36 46L56 43L58 " + len + "L" + (34 - fl) + " " + len + "Z", outC);
+      if (oK === "puffer") for (var y = 70; y < len - 6; y += 17) g += P("M" + (35) + " " + y + "L85 " + y, "none", ' stroke="' + dk + '" stroke-width="1"');
+      if (oK === "trench") { g += P("M36 112L84 112", "none", ' stroke="' + dk + '" stroke-width="5"') + M("M54 44L45 70L58 64Z", outC, ' stroke-width="1.2"') + P("M58 116L62 116", "none", ' stroke="#fff" stroke-opacity=".6" stroke-width="3"'); }
+      if (oK === "coat") g += M("M54 44L44 76L58 66Z", outC, ' stroke-width="1.2"');
+      if (oK === "blazer") g += M("M54 44L46 80L58 74Z", outC, ' stroke-width="1.2"') + P("M62 100h0", "none", ' stroke="' + dk + '" stroke-width="3"');
+      if (oK === "cardi") g += P("M52 44L60 120L68 44", "none", ' stroke="' + dk + '" stroke-width="1"');
+      if (oK === "jacket") g += P("M60 44V" + len, "none", ' stroke="' + dk + '" stroke-width="1"') + M("M55 44L52 52", "none", ' stroke="' + dk + '"');
+      g += M("M25 118L24 126L35 128L34 120Z", outC, "");
+    } else {
+      g += M("M25 118L24 126L35 128L34 120Z", skin);
+    }
+    /* 머리 */
+    g += '<rect x="56" y="30" width="8" height="14" rx="3" fill="' + skin + '"/>';
+    g += '<ellipse cx="60" cy="21" rx="9.5" ry="11" fill="' + skin + '"' + ln + '/>';
+    g += '<path d="M49 20Q48 6 60 6Q72 6 71 20Q67 11 60 12Q53 11 49 20Z" fill="#2b2420"/>';
     var u = "";
-    if (wet) u = '<path d="M8 36Q60 -14 112 36Z" fill="' + um + '"' + st + '/><path d="M60 24v-22" stroke="#6b6b6b" stroke-width="2"/>';
-    return '<svg viewBox="0 ' + (wet ? 0 : 20) + ' 120 ' + (wet ? 270 : 250) + '" role="img" aria-label="추천 착장 일러스트">' + u + '<g transform="translate(0,28)">' + g + '</g></svg>';
+    if (wet) u = '<path d="M6 40Q60 -22 114 40Q101 31 87 40Q74 31 60 40Q46 31 33 40Q19 31 6 40Z" fill="' + um + '"' + ln + '/><path d="M60 40V150" stroke="#555" stroke-width="2"/><path d="M60 150q0 5 -5 5" fill="none" stroke="#555" stroke-width="2"/>';
+    return '<svg viewBox="0 ' + (wet ? 0 : 22) + ' 120 ' + (wet ? 282 : 240) + '" role="img" aria-label="추천 착장 일러스트">' + u + '<g transform="translate(0 ' + (wet ? 26 : 6) + ')">' + g + '</g></svg>';
   }
   function lum(hex) { var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return (0.299 * r + 0.587 * g + 0.114 * b) / 255; }
-  function imgSearch(q) { return "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(q); }
+  function imgSearch(q) { return "https://www.pinterest.com/search/pins/?q=" + encodeURIComponent(q); }
   function clean(t) { return t.replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim(); }
 
   /* ---------- 렌더 ---------- */
@@ -278,7 +316,7 @@
       if (it.col) {
         var cl = el("div", "col"); var dot = el("i", "dot"); dot.style.background = it.col[1]; cl.appendChild(dot);
         cl.appendChild(document.createTextNode(it.col[0] + " " + it.col[1] + " · "));
-        var a = el("a", "pic", "사진"); a.href = imgSearch(it.col[0] + " " + clean(it.nm) + " 코디"); a.target = "_blank"; a.rel = "noopener noreferrer";
+        var a = el("a", "pic", "핀 보기"); a.href = imgSearch(it.col[0] + " " + clean(it.nm) + " 코디"); a.target = "_blank"; a.rel = "noopener noreferrer";
         cl.appendChild(a); tx.appendChild(cl);
       }
       if (it.why) tx.appendChild(el("div", "why", it.why));
