@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>오늘 뭐 입지</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -90,6 +90,7 @@
   <details class="manual" id="manual">
     <summary>설정 · 날씨 직접 입력</summary>
     <div class="ctl">
+      <div class="field"><label class="chk"><input type="checkbox" id="trendOn"> 이번 시즌 트렌드 반영하기</label></div>
       <div class="field"><span class="lab" id="chLab">내 캐릭터</span><div class="chars" id="chars" role="radiogroup" aria-labelledby="chLab"></div></div>
       <div class="row"><label for="hiR">최고기온</label><input id="hiR" type="range" min="-15" max="40" step="1"><output id="hiO"></output></div>
       <div class="row"><label for="loR">최저기온</label><input id="loR" type="range" min="-15" max="40" step="1"><output id="loO"></output></div>
@@ -103,6 +104,6 @@
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden>
   <div class="wbox"><h2 id="wTitle">나만의 캐릭터를 골라주세요</h2><p>고른 캐릭터가 매일 추천 착장을 입고 나와요. 나중에 설정에서 바꿀 수 있어요.</p><div class="chars" id="welcomeChars" role="radiogroup" aria-labelledby="wTitle"></div></div>
 </div>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
