@@ -562,6 +562,7 @@
         it.mine = true; it.nm = (m.brand ? m.brand + " " : "") + m.name; it.col = m.col; it.photo = m.photo || ""; it.why = "내 옷장에서 골랐어요";
       } else {
         var t = S.trendOn ? picks.filter(function (p) { return p.slot === it.slot; }) : [];
+        if (t.length) { var mn = Math.min.apply(null, t.map(function (p) { return p.ev.length; })); t = t.filter(function (p) { return p.ev.length === mn; }); }
         if (t.length) {
           var tp = t[(seed + idx) % t.length]; appliedT = true;
           it.trendOn = true; it.nm = clean(tp.text); it.col = tp.col; it.why = "트렌드 반영 · " + tp.why;
