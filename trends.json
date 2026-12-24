@@ -46,6 +46,38 @@
   {
    "title": "Mango - Fall-Winter 2026-2027 women's trends",
    "url": "https://shop.mango.com/us/en/discover/trends/women/fall-winter-fashion-trends-how-to-stand-out-this-season_bltd1dc684b2b6bb934"
+  },
+  {
+   "title": "Men's Wearhouse - Men's Winter Wedding Attire",
+   "url": "https://www.menswearhouse.com/blog/weddings/mens-winter-wedding-attire/"
+  },
+  {
+   "title": "Real Men Real Style - Winter wedding attire",
+   "url": "https://www.realmenrealstyle.com/winter-wedding-attire-men/"
+  },
+  {
+   "title": "GQ Korea - 센스있는 남자 하객룩",
+   "url": "https://www.gqkorea.co.kr/?p=340960"
+  },
+  {
+   "title": "Elle Korea - 겨울 결혼식 하객룩 아우터 (2026-12-15)",
+   "url": "https://www.elle.co.kr/article/1914879"
+  },
+  {
+   "title": "Elle Korea - 겨울 하객룩 니트 원피스 (2026-12-14)",
+   "url": "https://www.elle.co.kr/article/1914797"
+  },
+  {
+   "title": "Luxury London - Winter wedding guest guide",
+   "url": "https://luxurylondon.co.uk/style/hers/what-to-wear-to-a-winter-wedding-guest-dressing-guide-for-women/"
+  },
+  {
+   "title": "Anthropologie - What to Wear to a Winter Wedding as a Guest",
+   "url": "https://www.anthropologie.com/winter-wedding-guest-dresses-blog"
+  },
+  {
+   "title": "H&M - Wedding guest outfit ideas for men",
+   "url": "https://www2.hm.com/en_us/editorial/inspiration/mens-wedding-guest-outfits-ideas.html"
   }
  ],
  "picks": [
@@ -429,6 +461,182 @@
    ],
    "src": 9,
    "why": "발등을 덮는 하이 뱀프 힐이 가장 탐나는 신발로 꼽혀요."
+  },
+  {
+   "id": "w1",
+   "slot": "상의",
+   "text": "네이비 울 플란넬 수트 재킷",
+   "col": [
+    "네이비",
+    "#1F2A44"
+   ],
+   "g": "m",
+   "bands": [
+    0,
+    4
+   ],
+   "ev": [
+    "formal"
+   ],
+   "src": 11,
+   "why": "겨울 결혼식은 네이비·차콜·버건디 같은 어두운 울·플란넬 수트가 기본이에요."
+  },
+  {
+   "id": "w2",
+   "slot": "상의",
+   "text": "차콜 울 수트 재킷",
+   "col": [
+    "차콜",
+    "#3A3F47"
+   ],
+   "g": "m",
+   "bands": [
+    0,
+    4
+   ],
+   "ev": [
+    "formal"
+   ],
+   "src": 12,
+   "why": "네이비·차콜·다크 그레이가 겨울 결혼식 추천 색이에요."
+  },
+  {
+   "id": "w3",
+   "slot": "신발",
+   "text": "블랙 광택 더비 슈즈",
+   "col": [
+    "블랙",
+    "#1B1B1B"
+   ],
+   "g": "m",
+   "bands": [
+    0,
+    7
+   ],
+   "ev": [
+    "formal"
+   ],
+   "src": 13,
+   "why": "다크 수트에는 흰 셔츠와 광택 있는 블랙 더비 슈즈가 가장 안전한 조합이에요."
+  },
+  {
+   "id": "w4",
+   "slot": "겉옷",
+   "text": "테일러드 오버사이즈 코트",
+   "col": [
+    "차콜",
+    "#3A3F47"
+   ],
+   "g": "f",
+   "bands": [
+    0,
+    3
+   ],
+   "ev": [
+    "formal"
+   ],
+   "src": 14,
+   "why": "각 잡힌 어깨의 테일러드 코트가 별다른 장식 없이도 격식을 만들어요."
+  },
+  {
+   "id": "w5",
+   "slot": "하의",
+   "text": "코트와 같은 톤의 와이드 슬랙스",
+   "col": [
+    "차콜",
+    "#3A3F47"
+   ],
+   "g": "f",
+   "bands": [
+    0,
+    4
+   ],
+   "ev": [
+    "formal"
+   ],
+   "src": 14,
+   "why": "코트와 비슷한 색조의 와이드 슬랙스를 맞추면 수트 셋업처럼 보여요."
+  },
+  {
+   "id": "w6",
+   "slot": "신발",
+   "text": "초콜릿 브라운 스웨이드 니하이 부츠",
+   "col": [
+    "초콜릿 브라운",
+    "#4B3226"
+   ],
+   "g": "f",
+   "bands": [
+    0,
+    3
+   ],
+   "ev": [
+    "formal",
+    "date"
+   ],
+   "src": 16,
+   "why": "겨울 하객룩 신발로 스웨이드 브라운 니하이 부츠가 소개돼요."
+  },
+  {
+   "id": "w7",
+   "slot": "신발",
+   "text": "블랙 가죽 앵클 부츠",
+   "col": [
+    "블랙",
+    "#1B1B1B"
+   ],
+   "g": "f",
+   "bands": [
+    0,
+    3
+   ],
+   "ev": [
+    "formal"
+   ],
+   "src": 16,
+   "why": "겨울에는 슬릭한 앵클·니하이 부츠로 발을 따뜻하게 하는 게 좋아요."
+  }
+ ],
+ "tips": [
+  {
+   "ev": [
+    "formal"
+   ],
+   "g": "all",
+   "text": "드레스코드가 먼저예요. 날씨는 격식을 바꾸지 않아요.",
+   "src": 11
+  },
+  {
+   "ev": [
+    "formal"
+   ],
+   "g": "all",
+   "text": "잘 모르겠으면 한 단계 더 갖춰 입는 편이 안전해요.",
+   "src": 18
+  },
+  {
+   "ev": [
+    "formal"
+   ],
+   "g": "f",
+   "text": "흰색·아이보리·크림은 신부 몫이에요. 코트도 피하세요.",
+   "src": 17
+  },
+  {
+   "ev": [
+    "formal"
+   ],
+   "g": "m",
+   "text": "무늬보다 질감으로 멋을 내세요. 은은하게 짠 타이나 울·실크 포켓스퀘어가 좋아요.",
+   "src": 11
+  },
+  {
+   "ev": [
+    "formal"
+   ],
+   "g": "all",
+   "text": "겨울엔 코트까지 하나의 착장이에요. 도착하고 떠날 때 입을 코트도 신경 쓰세요.",
+   "src": 11
   }
  ]
 }

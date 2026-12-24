@@ -569,6 +569,7 @@
       }
     });
     r.mineUsed = any; r.trendUsed = appliedT;
+    if (TRENDS && TRENDS.tips) TRENDS.tips.forEach(function (tp) { if (tp.ev.indexOf(ev.id) >= 0 && (tp.g === "all" || tp.g === S.char)) r.notes.push(tp.text); });
   }
   function renderCloset() {
     var ul = $("clList"); ul.textContent = ""; $("clCount").textContent = closet.length;
@@ -680,7 +681,7 @@
     var lookQ = [EN_EV[ev.id], S.char === "f" ? "women" : "men", S.age ? S.age + "s" : ""].filter(Boolean).join(" ");
     $("photo").href = imgSearch(lookQ);
     var sn = $("stageNote"); if (sn) sn.textContent = (r.mineUsed || r.trendUsed) ? "캐릭터 이미지는 기본 추천 착장이에요. 아래 목록에는 " + (r.mineUsed ? "내 옷장" : "") + (r.mineUsed && r.trendUsed ? "과 " : "") + (r.trendUsed ? "이번 시즌 트렌드" : "") + "가 반영돼 있어요." : "";
-    var tc = $("trendCard"); if (tc) { tc.textContent = ""; if (TRENDS) { var h3 = el("h3", null, TRENDS.season + " 트렌드 (" + TRENDS.updated + " 업데이트)"); tc.appendChild(h3); tc.appendChild(el("p", null, TRENDS.summary)); var sp = el("p", "srcs", "출처: "); TRENDS.sources.slice(0, 4).forEach(function (so, i) { var a = el("a", null, so.title.split(" - ")[0]); a.href = so.url; a.target = "_blank"; a.rel = "noopener noreferrer"; if (i) sp.appendChild(document.createTextNode(" · ")); sp.appendChild(a); }); tc.appendChild(sp); } }
+    var tc = $("trendCard"); if (tc) { tc.textContent = ""; if (TRENDS) { var h3 = el("h3", null, TRENDS.season + " 트렌드 (" + TRENDS.updated + " 업데이트)"); tc.appendChild(h3); tc.appendChild(el("p", null, TRENDS.summary)); var sp = el("p", "srcs", "출처: "); TRENDS.sources.slice(0, 6).forEach(function (so, i) { var a = el("a", null, so.title.split(" - ")[0]); a.href = so.url; a.target = "_blank"; a.rel = "noopener noreferrer"; if (i) sp.appendChild(document.createTextNode(" · ")); sp.appendChild(a); }); tc.appendChild(sp); } }
     var nb = $("notes"); nb.textContent = "";
     if (r.notes.length) { var n = el("div", "note"); n.appendChild(el("h3", null, "참고")); var u = el("ul"); r.notes.forEach(function (t) { u.appendChild(el("li", null, t)); }); n.appendChild(u); nb.appendChild(n); }
     if (r.avoid.length) { var a = el("div", "note avoid"); a.appendChild(el("h3", null, "피하면 좋은 것")); var u2 = el("ul"); r.avoid.forEach(function (t) { u2.appendChild(el("li", null, t)); }); a.appendChild(u2); nb.appendChild(a); }
