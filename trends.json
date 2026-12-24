@@ -38,6 +38,14 @@
   {
    "title": "W Korea - 2026 F/W 맨즈 컬렉션",
    "url": "https://www.wkorea.com/2026/09/09/2026-f-w-%eb%a7%a8%ec%a6%88-%ec%bb%ac%eb%a0%89%ec%85%98%ec%97%90%ec%84%9c-%ec%b0%be%ec%9d%80-%ed%9d%ac%eb%a7%9d%ec%a0%81-%ec%9b%80%ec%a7%81%ec%9e%84/"
+  },
+  {
+   "title": "Marie Claire - Winter Dressing Is an Art Form (2026-11-30)",
+   "url": "https://www.marieclaire.com/fashion/anatomy-of-a-season-winter-dressing/"
+  },
+  {
+   "title": "Mango - Fall-Winter 2026-2027 women's trends",
+   "url": "https://shop.mango.com/us/en/discover/trends/women/fall-winter-fashion-trends-how-to-stand-out-this-season_bltd1dc684b2b6bb934"
   }
  ],
  "picks": [
@@ -272,6 +280,7 @@
    ],
    "ev": [
     "date",
+    "formal",
     "casual",
     "outing"
    ],
@@ -319,6 +328,107 @@
    ],
    "src": 8,
    "why": "스키 스웨터풍 니트가 이번 겨울 주목 아이템이에요."
+  },
+  {
+   "id": "t14",
+   "slot": "겉옷",
+   "text": "재커드 코트",
+   "col": [
+    "버건디",
+    "#7A2E3A"
+   ],
+   "g": "f",
+   "bands": [
+    0,
+    3
+   ],
+   "ev": [
+    "formal",
+    "date"
+   ],
+   "src": 9,
+   "why": "자카드 직물 코트가 이번 겨울 런웨이 중심에 있어요."
+  },
+  {
+   "id": "t15",
+   "slot": "상의",
+   "text": "하운드투스 테일러드 재킷",
+   "col": [
+    "차콜",
+    "#3A3F47"
+   ],
+   "g": "f",
+   "bands": [
+    0,
+    5
+   ],
+   "ev": [
+    "formal",
+    "biz",
+    "date"
+   ],
+   "src": 10,
+   "why": "하운드투스와 날 선 테일러링이 이번 시즌 키워드예요."
+  },
+  {
+   "id": "t16",
+   "slot": "하의",
+   "text": "테이퍼드 수트 팬츠",
+   "col": [
+    "차콜",
+    "#3A3F47"
+   ],
+   "g": "m",
+   "bands": [
+    0,
+    6
+   ],
+   "ev": [
+    "formal",
+    "biz"
+   ],
+   "src": 3,
+   "why": "몸에 붙지 않으면서 슬림해 보이는 테이퍼드 핏이 이번 시즌 컷이에요."
+  },
+  {
+   "id": "t17",
+   "slot": "소품",
+   "text": "오페라 글러브(긴 장갑)",
+   "col": [
+    "블랙",
+    "#1B1B1B"
+   ],
+   "g": "f",
+   "bands": [
+    0,
+    2
+   ],
+   "ev": [
+    "formal",
+    "date"
+   ],
+   "src": 0,
+   "why": "팔꿈치까지 오는 긴 장갑이 프라다 등 런웨이에서 다시 나왔어요."
+  },
+  {
+   "id": "t18",
+   "slot": "신발",
+   "text": "하이 뱀프 힐",
+   "col": [
+    "블랙",
+    "#1B1B1B"
+   ],
+   "g": "f",
+   "bands": [
+    2,
+    6
+   ],
+   "ev": [
+    "formal",
+    "date"
+   ],
+   "src": 9,
+   "why": "발등을 덮는 하이 뱀프 힐이 가장 탐나는 신발로 꼽혀요."
   }
  ]
 }
