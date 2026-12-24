@@ -1,0 +1,324 @@
+{
+ "updated": "2026-12-24",
+ "season": "2026-27 겨울",
+ "summary": "컬러 니트(레드·퍼플·틸블루), 초콜릿 브라운과 네이비, 퍼 트리밍 아우터, 두툼한 울 코트와 와이드 팬츠가 이번 시즌 흐름이에요.",
+ "sources": [
+  {
+   "title": "Vogue Korea - 2026 최고의 겨울 옷장 아이템 12가지",
+   "url": "https://www.vogue.co.kr/2026/12/15/2026-%ec%b5%9c%ea%b3%a0%ec%9d%98-%ea%b2%a8%ec%9a%b8-%ec%98%b7%ec%9e%a5%ec%97%90-%eb%93%a4%ec%96%b4-%ec%9e%88%ec%9d%84-%ec%95%84%ec%9d%b4%ed%85%9c-12%ea%b0%80%ec%a7%80/"
+  },
+  {
+   "title": "뉴시스 - 틸블루 가디건 검색 5073%↑ (지그재그 2027 트렌드 리포트)",
+   "url": "https://www.newsis.com/view/NISX20261221_0003918066"
+  },
+  {
+   "title": "Ape to Gentleman - 7 Colours For Winter 2026",
+   "url": "https://www.apetogentleman.com/best-mens-colours-winter/"
+  },
+  {
+   "title": "Mango - Men's Fall/Winter 2026-2027 trends",
+   "url": "https://shop.mango.com/us/en/discover/trends/men/mens-style-the-fallwinter-fashion-trends-2026-2027-to-know_bltfe60403e8361a2b5"
+  },
+  {
+   "title": "Marie Claire - Winter 2026 color trends",
+   "url": "https://www.marieclaire.com/fashion/winter-fashion/winter-fashion-color-trends-2026"
+  },
+  {
+   "title": "Who What Wear - Winter 2026 trends",
+   "url": "https://www.whowhatwear.com/fashion/winter/winter-fashion-trends-2026"
+  },
+  {
+   "title": "Numéro - FW 2026-27 Men's Fashion Week trends",
+   "url": "https://numero.com/en/?p=794551"
+  },
+  {
+   "title": "Esquire India - Menswear winter trends",
+   "url": "https://www.esquireindia.co.in/amp/story/style/just-landed/all-the-menswear-winter-trends-for-this-season-you-need-to-know"
+  },
+  {
+   "title": "W Korea - 2026 F/W 맨즈 컬렉션",
+   "url": "https://www.wkorea.com/2026/09/09/2026-f-w-%eb%a7%a8%ec%a6%88-%ec%bb%ac%eb%a0%89%ec%85%98%ec%97%90%ec%84%9c-%ec%b0%be%ec%9d%80-%ed%9d%ac%eb%a7%9d%ec%a0%81-%ec%9b%80%ec%a7%81%ec%9e%84/"
+  }
+ ],
+ "picks": [
+  {
+   "id": "t1",
+   "slot": "상의",
+   "text": "컬러 니트 (레드)",
+   "col": [
+    "레드",
+    "#A3262F"
+   ],
+   "g": "all",
+   "bands": [
+    0,
+    4
+   ],
+   "ev": [
+    "biz",
+    "date",
+    "casual",
+    "outing"
+   ],
+   "src": 0,
+   "why": "어두운 코트 사이로 보이는 빨간 니트가 올겨울 포인트예요."
+  },
+  {
+   "id": "t2",
+   "slot": "상의",
+   "text": "틸블루 니트·가디건",
+   "col": [
+    "틸블루",
+    "#2F7F86"
+   ],
+   "g": "all",
+   "bands": [
+    0,
+    4
+   ],
+   "ev": [
+    "biz",
+    "date",
+    "casual",
+    "outing"
+   ],
+   "src": 1,
+   "why": "틸블루 가디건 검색이 크게 늘었어요."
+  },
+  {
+   "id": "t3",
+   "slot": "상의",
+   "text": "로열블루 램스울 니트",
+   "col": [
+    "로열블루",
+    "#2A4B9B"
+   ],
+   "g": "m",
+   "bands": [
+    1,
+    4
+   ],
+   "ev": [
+    "biz",
+    "date",
+    "casual"
+   ],
+   "src": 2,
+   "why": "코트 안에 레이어링하기 좋은 컬러 니트로 꼽혀요."
+  },
+  {
+   "id": "t4",
+   "slot": "겉옷",
+   "text": "초콜릿 브라운 울 코트",
+   "col": [
+    "초콜릿 브라운",
+    "#4B3226"
+   ],
+   "g": "m",
+   "bands": [
+    0,
+    3
+   ],
+   "ev": [
+    "biz",
+    "date",
+    "casual",
+    "outing"
+   ],
+   "src": 2,
+   "why": "블랙 대신 깊이 있는 브라운이 이번 겨울 컬러예요."
+  },
+  {
+   "id": "t5",
+   "slot": "겉옷",
+   "text": "카멜 코트",
+   "col": [
+    "카멜",
+    "#B08968"
+   ],
+   "g": "f",
+   "bands": [
+    1,
+    4
+   ],
+   "ev": [
+    "biz",
+    "date",
+    "casual",
+    "outing"
+   ],
+   "src": 4,
+   "why": "카멜과 네이비가 겨울 코트 컬러로 거론돼요."
+  },
+  {
+   "id": "t6",
+   "slot": "겉옷",
+   "text": "퍼 트리밍 코트",
+   "col": [
+    "다크 브라운",
+    "#4E3424"
+   ],
+   "g": "f",
+   "bands": [
+    0,
+    2
+   ],
+   "ev": [
+    "date",
+    "formal",
+    "casual"
+   ],
+   "src": 5,
+   "why": "털 장식 코트가 이번 겨울을 대표해요."
+  },
+  {
+   "id": "t7",
+   "slot": "겉옷",
+   "text": "두툼한 울 오버코트",
+   "col": [
+    "차콜",
+    "#3A3F47"
+   ],
+   "g": "m",
+   "bands": [
+    0,
+    3
+   ],
+   "ev": [
+    "biz",
+    "formal",
+    "interview",
+    "date"
+   ],
+   "src": 2,
+   "why": "큼직한 울 코트가 대표 아이템이에요."
+  },
+  {
+   "id": "t8",
+   "slot": "겉옷",
+   "text": "가죽 재킷",
+   "col": [
+    "블랙",
+    "#1B1B1B"
+   ],
+   "g": "m",
+   "bands": [
+    3,
+    4
+   ],
+   "ev": [
+    "date",
+    "casual",
+    "outing"
+   ],
+   "src": 2,
+   "why": "가죽 재킷이 캐주얼 아우터로 계속 인기예요."
+  },
+  {
+   "id": "t9",
+   "slot": "겉옷",
+   "text": "트렌치 코트",
+   "col": [
+    "베이지",
+    "#C9B08B"
+   ],
+   "g": "all",
+   "bands": [
+    3,
+    4
+   ],
+   "ev": [
+    "biz",
+    "date",
+    "casual",
+    "interview"
+   ],
+   "src": 3,
+   "why": "트렌치가 다시 대표 아우터 자리를 되찾았어요."
+  },
+  {
+   "id": "t10",
+   "slot": "신발",
+   "text": "니하이 승마 부츠",
+   "col": [
+    "다크 브라운",
+    "#4E3424"
+   ],
+   "g": "f",
+   "bands": [
+    0,
+    3
+   ],
+   "ev": [
+    "date",
+    "casual",
+    "biz"
+   ],
+   "src": 0,
+   "why": "무릎까지 오는 승마 부츠가 겨울 신발로 꼽혀요."
+  },
+  {
+   "id": "t11",
+   "slot": "소품",
+   "text": "퍼 머플러",
+   "col": [
+    "아이보리",
+    "#EDE6D6"
+   ],
+   "g": "all",
+   "bands": [
+    0,
+    2
+   ],
+   "ev": [
+    "date",
+    "casual",
+    "outing"
+   ],
+   "src": 0,
+   "why": "페이크 퍼 머플러가 겨울 소품으로 올라왔어요."
+  },
+  {
+   "id": "t12",
+   "slot": "하의",
+   "text": "와이드 팬츠",
+   "col": [
+    "차콜",
+    "#3A3F47"
+   ],
+   "g": "all",
+   "bands": [
+    1,
+    5
+   ],
+   "ev": [
+    "biz",
+    "casual",
+    "date",
+    "outing"
+   ],
+   "src": 7,
+   "why": "와이드 실루엣이 계속 이어지고 있어요."
+  },
+  {
+   "id": "t13",
+   "slot": "상의",
+   "text": "노르딕 패턴 두꺼운 니트",
+   "col": [
+    "아이보리",
+    "#EDE6D6"
+   ],
+   "g": "all",
+   "bands": [
+    0,
+    3
+   ],
+   "ev": [
+    "casual",
+    "outing"
+   ],
+   "src": 8,
+   "why": "스키 스웨터풍 니트가 이번 겨울 주목 아이템이에요."
+  }
+ ]
+}

@@ -189,3 +189,19 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .callist .tm { font-size: .75rem; color: var(--muted); min-width: 46px; }
 .callist .tt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .callist .tag { border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 999px; padding: 4px 10px; font-size: .75rem; cursor: pointer; }
+
+.stagenote { text-align: center; }
+.clform { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.clform input, .clform select { min-width: 0; padding: 9px 10px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; font: inherit; }
+.clform input[placeholder*="제품명"], .clform .btn, .clform .calnote, .clphoto { grid-column: 1 / -1; }
+.clcol, .clphoto { display: flex; align-items: center; gap: 8px; font-size: .8125rem; color: var(--muted); }
+.clcol input { padding: 0; width: 44px; height: 32px; }
+.cllist .tile { width: 44px; height: 44px; flex: none; overflow: hidden; }
+.cllist .tile img, .items .tile img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
+.cllist li.empty { color: var(--muted); font-size: .8125rem; }
+.cltx { flex: 1; min-width: 0; }
+.why.mine { color: var(--accent); font-weight: 600; }
+.trendline { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: .75rem; color: var(--muted); }
+.trendcard:empty { display: none; }
+.trendcard p { margin: 4px 0; font-size: .8125rem; }
+.trendcard .srcs a { color: var(--accent); }

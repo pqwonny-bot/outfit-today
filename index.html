@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>오늘 뭐 입지</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -55,6 +55,7 @@
   </section>
 
   <section class="stage" aria-label="오늘의 착장 캐릭터"><div class="fig" id="fig"></div></section>
+  <p class="calnote stagenote" id="stageNote"></p>
 
   <section class="look" aria-live="polite">
     <div class="lookhead">
@@ -63,8 +64,28 @@
     </div>
     <ul class="items" id="items"></ul>
     <div class="notes" id="notes"></div>
+    <div class="note trendcard" id="trendCard"></div>
     <div class="bar"><a class="btn" id="photo" target="_blank" rel="noopener noreferrer" href="#">Pinterest에서 이 룩 보기</a><button class="btn ghost" id="copy" type="button">추천 문장 복사</button></div>
   </section>
+
+  <details class="manual closet" id="closet">
+    <summary>내 옷장 (<span id="clCount">0</span>)</summary>
+    <div class="ctl">
+      <p class="calnote">가진 옷을 등록하면 추천할 때 먼저 골라 써요. 정보는 이 기기에만 저장돼요.</p>
+      <div class="clform">
+        <select id="clSlot" aria-label="종류"><option>겉옷</option><option>상의</option><option>하의</option><option>신발</option><option>소품</option></select>
+        <input id="clBrand" placeholder="브랜드 (예: Uniqlo)" autocomplete="off">
+        <input id="clName" placeholder="제품명·모델명 (예: 램스울 니트)" autocomplete="off">
+        <label class="clcol">색 <input id="clColor" type="color" value="#1f2a44"></label>
+        <select id="clTemp" aria-label="계절"><option value="any">계절 무관</option><option value="cold">추운 날</option><option value="cool">쌀쌀한 날</option><option value="warm">따뜻한 날</option></select>
+        <select id="clStyle" aria-label="스타일"><option value="any">스타일 무관</option><option value="smart">격식</option><option value="casual">캐주얼</option><option value="sport">운동</option></select>
+        <label class="clphoto">사진(선택) <input id="clPhoto" type="file" accept="image/*"></label>
+        <button class="btn" id="clAdd" type="button">옷장에 추가</button>
+        <p class="calnote" id="clMsg" role="status"></p>
+      </div>
+      <ul class="callist cllist" id="clList"></ul>
+    </div>
+  </details>
 
   <details class="manual" id="manual">
     <summary>설정 · 날씨 직접 입력</summary>
@@ -82,6 +103,6 @@
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden>
   <div class="wbox"><h2 id="wTitle">나만의 캐릭터를 골라주세요</h2><p>고른 캐릭터가 매일 추천 착장을 입고 나와요. 나중에 설정에서 바꿀 수 있어요.</p><div class="chars" id="welcomeChars" role="radiogroup" aria-labelledby="wTitle"></div></div>
 </div>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

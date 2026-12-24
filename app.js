@@ -506,6 +506,96 @@
     $("icsClear").addEventListener("click", function () { calEvents = []; calOv = {}; store("of.cal", "[]"); store("of.calov", "{}"); renderCal(); });
   }
 
+
+  /* ---------- 내 옷장 · 트렌드 ---------- */
+  var closet = [], TRENDS = null, RAINRE = /방수|레인|우비|고어|waterproof|rain|gore/i;
+  try { closet = JSON.parse(store("of.closet") || "[]"); } catch (e) {}
+  function saveCloset() {
+    try { localStorage.setItem("of.closet", JSON.stringify(closet)); return true; }
+    catch (e) { $("clMsg").textContent = "저장 공간이 부족해요. 사진을 빼거나 옷을 지워주세요."; return false; }
+  }
+  function nearestName(hex) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(hex); if (!m) return hex;
+    var n = parseInt(m[1], 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, best = null, bd = 1e9;
+    Object.keys(K).forEach(function (k) {
+      var h = parseInt(K[k][1].slice(1), 16), d = Math.pow(r - (h >> 16), 2) + Math.pow(g - ((h >> 8) & 255), 2) + Math.pow(b - (h & 255), 2);
+      if (d < bd) { bd = d; best = K[k][0]; }
+    });
+    return best;
+  }
+  function tierOf(b) { return b <= 2 ? "cold" : (b <= 4 ? "cool" : "warm"); }
+  function styleOk(c, ev) {
+    if (c.style === "any") return true;
+    if (ev.id === "formal" || ev.id === "interview") return c.style === "smart";
+    return c.style === (ev.st === 0 ? "smart" : (ev.st === 1 ? "casual" : "sport"));
+  }
+  function personalize(r, d, ev) {
+    var wet = d.cond === "rain" || d.cond === "storm", tr = tierOf(r.band), seed = new Date().getDate() + S.day;
+    var picks = TRENDS ? TRENDS.picks.filter(function (p) { return (p.g === "all" || p.g === S.char) && r.band >= p.bands[0] && r.band <= p.bands[1] && p.ev.indexOf(ev.id) >= 0 && !(wet && (p.slot === "겉옷" || p.slot === "신발")); }) : [];
+    var any = false;
+    r.items.forEach(function (it, idx) {
+      if (it.none) return;
+      var c = closet.filter(function (x) {
+        return x.slot === it.slot && (x.temp === "any" || x.temp === tr) && styleOk(x, ev) && (!wet || (it.slot !== "겉옷" && it.slot !== "신발") || RAINRE.test((x.brand || "") + " " + x.name));
+      });
+      if (c.length) {
+        var m = c[seed % c.length]; any = true;
+        it.mine = true; it.nm = (m.brand ? m.brand + " " : "") + m.name; it.col = m.col; it.photo = m.photo || ""; it.why = "내 옷장에서 골랐어요";
+      } else {
+        var t = picks.filter(function (p) { return p.slot === it.slot; });
+        if (t.length) it.trend = t[seed % t.length];
+      }
+    });
+    r.mineUsed = any;
+  }
+  function renderCloset() {
+    var ul = $("clList"); ul.textContent = ""; $("clCount").textContent = closet.length;
+    if (!closet.length) ul.appendChild(el("li", "empty", "아직 등록한 옷이 없어요."));
+    closet.forEach(function (c) {
+      var li = el("li"), th = el("div", "tile");
+      if (c.photo) { var im = el("img"); im.src = c.photo; im.alt = c.name; th.appendChild(im); }
+      else th.innerHTML = itemIcon({ slot: c.slot, nm: c.name, col: c.col, ico: 0 });
+      var tx = el("div", "cltx");
+      tx.appendChild(el("div", "nm", (c.brand ? c.brand + " " : "") + c.name));
+      tx.appendChild(el("div", "why", c.slot + " · " + c.col[0] + " · " + ({ any: "계절 무관", cold: "추운 날", cool: "쌀쌀한 날", warm: "따뜻한 날" })[c.temp] + " · " + ({ any: "스타일 무관", smart: "격식", casual: "캐주얼", sport: "운동" })[c.style]));
+      var rm = el("button", "tag", "삭제"); rm.type = "button";
+      rm.addEventListener("click", function () { closet = closet.filter(function (x) { return x.id !== c.id; }); saveCloset(); renderCloset(); renderLook(); });
+      li.appendChild(th); li.appendChild(tx); li.appendChild(rm); ul.appendChild(li);
+    });
+  }
+  function shrink(file, cb) {
+    var rd = new FileReader();
+    rd.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var k = 240 / Math.max(im.width, im.height, 240), cv = document.createElement("canvas");
+        cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+        cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height); cb(cv.toDataURL("image/jpeg", 0.7));
+      };
+      im.onerror = function () { cb(""); }; im.src = String(rd.result);
+    };
+    rd.onerror = function () { cb(""); }; rd.readAsDataURL(file);
+  }
+  function initCloset() {
+    $("clAdd").addEventListener("click", function () {
+      var name = $("clName").value.trim(), brand = $("clBrand").value.trim(), msg = $("clMsg"); msg.textContent = "";
+      if (!name) { msg.textContent = "옷 이름(예: 니트, 후디, 울 코트)을 적어주세요."; return; }
+      var hex = $("clColor").value, f = $("clPhoto").files && $("clPhoto").files[0];
+      function done(photo) {
+        closet.push({ id: Date.now() + "" + Math.floor(Math.random() * 1000), slot: $("clSlot").value, brand: brand, name: name, col: [nearestName(hex), hex], temp: $("clTemp").value, style: $("clStyle").value, photo: photo });
+        if (saveCloset()) { $("clName").value = ""; $("clBrand").value = ""; $("clPhoto").value = ""; renderCloset(); renderLook(); }
+        else closet.pop();
+      }
+      if (f) shrink(f, done); else done("");
+    });
+    renderCloset();
+  }
+  function loadTrends() {
+    try {
+      fetch("trends.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.picks) { TRENDS = j; renderLook(); } }).catch(function () {});
+    } catch (e) {}
+  }
+
   /* ---------- 렌더 ---------- */
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var lastText = "";
@@ -532,7 +622,7 @@
   }
   function evObj() { return EVENTS.filter(function (e) { return e.id === S.ev; })[0]; }
   function renderLook() {
-    var d = days[S.day], ev = evObj(), r = recommend(d, ev, S.sens);
+    var d = days[S.day], ev = evObj(), r = recommend(d, ev, S.sens); personalize(r, d, ev);
     $("lookTitle").textContent = ev.label + " 착장";
     var core = r.items.filter(function (i) { return !i.none && i.slot !== "소품"; }).map(function (i) { return i.nm; });
     var s1 = d.label + "은 " + COND[d.cond].phrase + " 날씨로, 최고 " + d.hi + "도 · 최저 " + d.lo + "도입니다.";
@@ -542,13 +632,14 @@
     var ul = $("items"); ul.textContent = "";
     r.items.forEach(function (it) {
       var li = el("li", it.none ? "none" : "");
-      var tile = el("div", "tile"); tile.innerHTML = itemIcon(it);
+      var tile = el("div", "tile"); if (it.photo) { var pi = el("img"); pi.src = it.photo; pi.alt = it.nm; tile.appendChild(pi); } else tile.innerHTML = itemIcon(it);
       var tx = el("div"); tx.appendChild(el("div", "slot", it.slot)); tx.appendChild(el("div", "nm", it.nm));
       if (it.col) {
         var cl = el("div", "col"); var dot = el("i", "dot"); dot.style.background = it.col[1]; cl.appendChild(dot);
         cl.appendChild(document.createTextNode(it.col[0] + " " + it.col[1])); tx.appendChild(cl);
       }
-      if (it.why) tx.appendChild(el("div", "why", it.why));
+      if (it.why) tx.appendChild(el("div", it.mine ? "why mine" : "why", it.why));
+      if (it.trend) { var tl = el("div", "trendline"); var td = el("i", "dot"); td.style.background = it.trend.col[1]; tl.appendChild(td); tl.appendChild(document.createTextNode("트렌드 제안: " + it.trend.col[0] + " " + it.trend.text + " · " + it.trend.why)); tx.appendChild(tl); }
       li.appendChild(tile); li.appendChild(tx); ul.appendChild(li);
     });
     var wetDay = d.cond === "rain" || d.cond === "storm", band = r.band, tier;
@@ -564,6 +655,8 @@
     var pk = function (slot) { var m = r.items.filter(function (i) { return i.slot === slot && i.col; })[0]; return m ? enQ(m.col[0], m.nm) : ""; };
     var lookQ = [pk("겉옷") || pk("상의"), EN_EV[ev.id]].filter(Boolean).join(" ");
     $("photo").href = imgSearch(lookQ);
+    var sn = $("stageNote"); if (sn) sn.textContent = r.mineUsed ? "캐릭터 이미지는 기본 추천 착장이에요. 아래 목록이 내 옷장 기준 추천이에요." : "";
+    var tc = $("trendCard"); if (tc) { tc.textContent = ""; if (TRENDS) { var h3 = el("h3", null, TRENDS.season + " 트렌드 (" + TRENDS.updated + " 업데이트)"); tc.appendChild(h3); tc.appendChild(el("p", null, TRENDS.summary)); var sp = el("p", "srcs", "출처: "); TRENDS.sources.slice(0, 4).forEach(function (so, i) { var a = el("a", null, so.title.split(" - ")[0]); a.href = so.url; a.target = "_blank"; a.rel = "noopener noreferrer"; if (i) sp.appendChild(document.createTextNode(" · ")); sp.appendChild(a); }); tc.appendChild(sp); } }
     var nb = $("notes"); nb.textContent = "";
     if (r.notes.length) { var n = el("div", "note"); n.appendChild(el("h3", null, "참고")); var u = el("ul"); r.notes.forEach(function (t) { u.appendChild(el("li", null, t)); }); n.appendChild(u); nb.appendChild(n); }
     if (r.avoid.length) { var a = el("div", "note avoid"); a.appendChild(el("h3", null, "피하면 좋은 것")); var u2 = el("ul"); r.avoid.forEach(function (t) { u2.appendChild(el("li", null, t)); }); a.appendChild(u2); nb.appendChild(a); }
@@ -625,7 +718,7 @@
       } catch (e) { setStatus("위치를 가져오지 못했어요. 도시를 직접 골라 주세요."); }
       setTimeout(function () { if (!done) setStatus("위치를 가져오지 못했어요. 도시를 직접 골라 주세요."); }, 9000);
     });
-    buildEvents(); initCal(); autoEv(); syncEvChips(); buildChars("chars"); buildChars("welcomeChars", function () { showWelcome(false); }); showWelcome(!S.char);
+    buildEvents(); initCal(); initCloset(); loadTrends(); autoEv(); syncEvChips(); buildChars("chars"); buildChars("welcomeChars", function () { showWelcome(false); }); showWelcome(!S.char);
     buildSeg("conds", Object.keys(COND).map(function (k) { return [k, COND[k].label]; }), function () { return days[S.day].cond; }, function (v) { days[S.day].cond = v; days[S.day].src = "직접 입력"; renderWeather(); renderLook(); });
     Array.prototype.forEach.call($("conds").children, function (b, i) { b.dataset.c = Object.keys(COND)[i]; });
     buildSeg("sens", [[-1, "추위를 많이 타요"], [0, "비슷해요"], [1, "더위를 많이 타요"]], function () { return S.sens; }, function (v) { S.sens = v; store("of.sens", String(v)); renderWeather(); renderLook(); });
