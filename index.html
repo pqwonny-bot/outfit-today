@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>오늘 뭐 입지</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -80,6 +80,7 @@
         <select id="clTemp" aria-label="계절"><option value="any">계절 무관</option><option value="cold">추운 날</option><option value="cool">쌀쌀한 날</option><option value="warm">따뜻한 날</option></select>
         <select id="clStyle" aria-label="스타일"><option value="any">스타일 무관</option><option value="smart">격식</option><option value="casual">캐주얼</option><option value="sport">운동</option></select>
         <label class="clphoto">사진(선택) <input id="clPhoto" type="file" accept="image/*"></label>
+        <a class="btn" id="clSearch" href="#" target="_blank" rel="noopener noreferrer" hidden>이 제품 이미지 검색</a>
         <button class="btn" id="clAdd" type="button">옷장에 추가</button>
         <p class="calnote" id="clMsg" role="status"></p>
       </div>
@@ -91,6 +92,7 @@
     <summary>설정 · 날씨 직접 입력</summary>
     <div class="ctl">
       <div class="field"><label class="chk"><input type="checkbox" id="trendOn"> 이번 시즌 트렌드 반영하기</label></div>
+      <div class="field"><span class="lab">앱처럼 쓰기</span><button class="btn" id="installBtn" type="button" hidden>홈 화면에 설치</button><p class="calnote">아이폰은 공유 버튼에서 '홈 화면에 추가'를 누르세요. 한 번 열어 두면 인터넷이 없어도 마지막 화면이 열려요.</p></div>
       <div class="field"><span class="lab" id="ageLab">연령대</span><div class="agechips" id="ageBox" role="radiogroup" aria-labelledby="ageLab"></div></div>
       <div class="field"><span class="lab" id="chLab">내 캐릭터</span><div class="chars" id="chars" role="radiogroup" aria-labelledby="chLab"></div></div>
       <div class="row"><label for="hiR">최고기온</label><input id="hiR" type="range" min="-15" max="40" step="1"><output id="hiO"></output></div>
@@ -106,6 +108,6 @@
   <div class="wbox"><h2 id="wTitle">나만의 캐릭터를 골라주세요</h2><p>고른 캐릭터가 매일 추천 착장을 입고 나와요. 나중에 설정에서 바꿀 수 있어요.</p><div class="chars" id="welcomeChars" role="radiogroup" aria-labelledby="wTitle"></div>
     <h3 class="wsub" id="wAge">연령대를 알려주세요</h3><div class="agechips" id="welcomeAge" role="radiogroup" aria-labelledby="wAge"></div><p class="wnote">연령대는 Pinterest 검색(예: 30대 남성 결혼식 하객룩)에만 쓰이고 이 기기에만 저장돼요.</p></div>
 </div>
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

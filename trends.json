@@ -190,6 +190,54 @@
   {
    "title": "NPR - Tips for exercising in the cold",
    "url": "https://www.npr.org/2023/01/19/1150101665/practical-tips-for-exercising-in-the-cold"
+  },
+  {
+   "title": "Art of Manliness - Dressing Sharp and Casual in His 30s",
+   "url": "https://www.artofmanliness.com/style/clothing/mans-guide-dressing-sharp-casual-30s/"
+  },
+  {
+   "title": "Nimble Made - How to Dress in Your 30s for Men",
+   "url": "https://www.nimble-made.com/blogs/news/how-to-dress-in-your-30-s-for-men"
+  },
+  {
+   "title": "Real Men Real Style - Casual Dressing for a Man in His 40s",
+   "url": "https://www.realmenrealstyle.com/casual-dressing-man-in-40s/"
+  },
+  {
+   "title": "Art of Manliness - Dressing Sharp and Casual in His 40s",
+   "url": "https://www.artofmanliness.com/style/clothing/mans-guide-dressing-sharp-casual-40s/"
+  },
+  {
+   "title": "Art of Manliness - Dressing Sharp and Casual in His 50s",
+   "url": "https://www.artofmanliness.com/style/clothing/mans-guide-dressing-sharp-casual-50s/"
+  },
+  {
+   "title": "FashionBeans - How To Dress In Your 20s",
+   "url": "https://www.fashionbeans.com/2011/dressing-for-your-age-twenties/"
+  },
+  {
+   "title": "Her Campus - Winter College Outfits",
+   "url": "https://www.outfittrends.com/?p=9386"
+  },
+  {
+   "title": "TODAY - Wardrobe essentials for women in their 30s",
+   "url": "https://www.today.com/shop/how-dress-your-30s-t278428"
+  },
+  {
+   "title": "Who What Wear UK - How to Dress in Your 40s",
+   "url": "https://www.whowhatwear.com/uk/how-to-dress-in-your-40s"
+  },
+  {
+   "title": "Stitch Fix - Guide To Dressing In Your 40s",
+   "url": "https://www.stitchfix.com/staging/women/blog/?p=17980"
+  },
+  {
+   "title": "Grazia - 10 Rules for Women Over 50",
+   "url": "https://graziamagazine.com/us/?p=114484"
+  },
+  {
+   "title": "Parade - Winter Closet Staple for Women Over 50",
+   "url": "https://www.aol.com/articles/celebrity-stylists-reveal-winter-closet-181000580.html"
   }
  ],
  "picks": [
@@ -1467,6 +1515,227 @@
    "g": "all",
    "text": "귀를 꼭 가리세요. 밝은 색이나 반사 소재면 운전자 눈에 잘 띄어요.",
    "src": 45
+  },
+  {
+   "ev": [
+    "biz",
+    "date",
+    "formal",
+    "interview",
+    "outing",
+    "casual",
+    "workout"
+   ],
+   "g": "m",
+   "age": [
+    20
+   ],
+   "text": "20대: 유행을 따르되 '어느 정도까지만' 따르세요. 학생에서 직장인으로 넘어가는 시기라 어두운 슬림 진과 깔끔한 셔츠 같은 기본이 오래 갑니다.",
+   "src": 52
+  },
+  {
+   "ev": [
+    "biz",
+    "date",
+    "formal",
+    "interview",
+    "outing",
+    "casual",
+    "workout"
+   ],
+   "g": "m",
+   "age": [
+    30
+   ],
+   "text": "30대: 이제 취향이 잡히는 시기예요. 기본 스타일을 정하고, 캐주얼도 한 단계 단정하게 입으면 어울립니다. 양보다 질을 고르세요.",
+   "src": 47
+  },
+  {
+   "ev": [
+    "biz",
+    "date",
+    "formal",
+    "interview",
+    "outing",
+    "casual",
+    "workout"
+   ],
+   "g": "m",
+   "age": [
+    30
+   ],
+   "text": "30대: 캐주얼을 한 단계 격식 있게 입는 쪽이 이 나이에 맞아요. 블레이저가 스마트 캐주얼의 기본이 됩니다.",
+   "src": 48
+  },
+  {
+   "ev": [
+    "biz",
+    "date",
+    "formal",
+    "interview",
+    "outing",
+    "casual",
+    "workout"
+   ],
+   "g": "m",
+   "age": [
+    40
+   ],
+   "text": "40대: 두께감 있는 좋은 울 코트 한 벌과 클래식한 블레이저에 투자하면 효과가 큽니다. 핏이 가장 중요해요.",
+   "src": 49
+  },
+  {
+   "ev": [
+    "biz",
+    "date",
+    "formal",
+    "interview",
+    "outing",
+    "casual",
+    "workout"
+   ],
+   "g": "m",
+   "age": [
+    40
+   ],
+   "text": "40대: 겨울엔 네이비 블레이저, 겨울 코트, 가죽 재킷, 니트 두 벌만 있어도 레이어링 조합이 충분히 나옵니다.",
+   "src": 50
+  },
+  {
+   "ev": [
+    "biz",
+    "date",
+    "formal",
+    "interview",
+    "outing",
+    "casual",
+    "workout"
+   ],
+   "g": "m",
+   "age": [
+    50
+   ],
+   "text": "50대: 속옷, 양말, 운동복을 빼고는 모든 옷을 몸에 맞게 수선하세요. 셔츠와 바지도 마찬가지예요.",
+   "src": 51
+  },
+  {
+   "ev": [
+    "biz",
+    "date",
+    "formal",
+    "interview",
+    "outing",
+    "casual",
+    "workout"
+   ],
+   "g": "m",
+   "age": [
+    50
+   ],
+   "text": "50대: 부드러운 소재와 여유 있는 컷의 격식 있는 옷이 좋아요. 스웨터나 롤넥이 정장 셔츠를 대신해 줍니다.",
+   "src": 51
+  },
+  {
+   "ev": [
+    "biz",
+    "date",
+    "formal",
+    "interview",
+    "outing",
+    "casual",
+    "workout"
+   ],
+   "g": "f",
+   "age": [
+    20
+   ],
+   "text": "20대 겨울: 따뜻함과 스타일을 따로 생각하지 말고 레이어링으로 해결하세요. 카멜이나 네이비 코트 한 벌이면 모든 옷이 단정해 보입니다.",
+   "src": 53
+  },
+  {
+   "ev": [
+    "biz",
+    "date",
+    "formal",
+    "interview",
+    "outing",
+    "casual",
+    "workout"
+   ],
+   "g": "f",
+   "age": [
+    30
+   ],
+   "text": "30대: 나에게 가장 잘 맞는 실루엣의 데님을 여러 벌 갖춰 두세요. 좋은 재킷 하나로 완성도가 올라갑니다.",
+   "src": 54
+  },
+  {
+   "ev": [
+    "biz",
+    "date",
+    "formal",
+    "interview",
+    "outing",
+    "casual",
+    "workout"
+   ],
+   "g": "f",
+   "age": [
+    40
+   ],
+   "text": "40대: 좋은 테일러링이 오래 갑니다. 스트레이트나 와이드 핏이 편하면서 스타일도 잡아줘요.",
+   "src": 55
+  },
+  {
+   "ev": [
+    "biz",
+    "date",
+    "formal",
+    "interview",
+    "outing",
+    "casual",
+    "workout"
+   ],
+   "g": "f",
+   "age": [
+    40
+   ],
+   "text": "40대: 무채색과 기본 아이템 위주로 짜면 활용도가 높아요.",
+   "src": 56
+  },
+  {
+   "ev": [
+    "biz",
+    "date",
+    "formal",
+    "interview",
+    "outing",
+    "casual",
+    "workout"
+   ],
+   "g": "f",
+   "age": [
+    50
+   ],
+   "text": "50대: 가장 큰 치수에 맞춰 사고 나머지는 수선하세요. 소재에도 신경 쓰면 훨씬 고급스럽게 보입니다.",
+   "src": 57
+  },
+  {
+   "ev": [
+    "biz",
+    "date",
+    "formal",
+    "interview",
+    "outing",
+    "casual",
+    "workout"
+   ],
+   "g": "f",
+   "age": [
+    50
+   ],
+   "text": "50대 겨울: 턱시도 스타일 롱코트는 활용도가 높은 겨울 필수 아이템으로 꼽혀요.",
+   "src": 58
   }
  ]
 }
