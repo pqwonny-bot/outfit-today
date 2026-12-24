@@ -355,6 +355,27 @@
     workout: { rain: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191200_ddd19b2f-a2c4-49da-9299-e43d54183bf7.png", clear: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191200_3caae474-ad92-4b40-b700-374ca293079b.png" },
   };
 
+  var CHARS = [
+    { id: "m", label: "남자", url: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_192159_33c2b309-a8d9-4805-847d-9a815cc62cc8.png" },
+    { id: "f", label: "여자", url: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_192200_5b734da8-f7c1-4e1c-98ad-c8db3819ec82.png" }
+  ];
+  S.char = "m"; sv = store("of.char"); if (sv === "m" || sv === "f") S.char = sv;
+  function buildChars() {
+    var box = $("chars"); box.textContent = "";
+    CHARS.forEach(function (c) {
+      var bt = el("button", "charbtn"); bt.type = "button"; bt.setAttribute("role", "radio");
+      bt.setAttribute("aria-checked", c.id === S.char ? "true" : "false");
+      var im = el("img"); im.alt = c.label + " 캐릭터 (흰 티셔츠, 청바지)"; im.src = c.url; im.loading = "lazy";
+      im.onerror = function () { im.style.visibility = "hidden"; };
+      bt.appendChild(im); bt.appendChild(el("span", null, c.label));
+      bt.addEventListener("click", function () {
+        S.char = c.id; store("of.char", c.id);
+        Array.prototype.forEach.call(box.children, function (x) { x.setAttribute("aria-checked", x === bt ? "true" : "false"); });
+      });
+      box.appendChild(bt);
+    });
+  }
+
   /* ---------- 렌더 ---------- */
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var lastText = "";
@@ -469,7 +490,7 @@
       } catch (e) { setStatus("위치를 가져오지 못했어요. 도시를 직접 골라 주세요."); }
       setTimeout(function () { if (!done) setStatus("위치를 가져오지 못했어요. 도시를 직접 골라 주세요."); }, 9000);
     });
-    buildEvents();
+    buildEvents(); buildChars();
     buildSeg("conds", Object.keys(COND).map(function (k) { return [k, COND[k].label]; }), function () { return days[S.day].cond; }, function (v) { days[S.day].cond = v; days[S.day].src = "직접 입력"; renderWeather(); renderLook(); });
     Array.prototype.forEach.call($("conds").children, function (b, i) { b.dataset.c = Object.keys(COND)[i]; });
     buildSeg("sens", [[-1, "추위를 많이 타요"], [0, "비슷해요"], [1, "더위를 많이 타요"]], function () { return S.sens; }, function (v) { S.sens = v; store("of.sens", String(v)); renderWeather(); renderLook(); });

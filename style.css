@@ -158,3 +158,12 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .tile { background: #e8edea; color: inherit; }
 .tile svg { width: 42px; height: 42px; }
 .items li.none .tile { background: transparent; }
+
+.charsec { display: flex; flex-direction: column; gap: 10px; }
+.chars { display: flex; gap: 12px; }
+.charbtn { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 8px 8px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; cursor: pointer; }
+.charbtn img { height: 190px; width: auto; max-width: 100%; object-fit: contain; display: block; }
+.charbtn span { font-weight: 500; }
+.charbtn[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.charbtn[aria-checked="true"] span { font-weight: 700; color: var(--accent); }
+.chnote { margin: 0; font-size: .8125rem; color: var(--muted); }
