@@ -290,6 +290,16 @@
   function enQ(col, nm) { return ((EN_COL[col] || "") + " " + enItem(nm)).trim(); }
   function clean(t) { return t.replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim(); }
 
+  var LOOKS = {
+    biz: { rain: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191149_5d3c4a3b-5e21-44a4-b98d-c903e7dbd891.png", clear: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191149_6211e7e6-3670-496d-b26d-baddb36a94ad.png" },
+    date: { rain: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191149_b486c786-4984-44e6-98ed-071a891d9837.png", clear: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191150_ac01e3f3-087d-4a7f-a59f-25aa94c749b4.png" },
+    formal: { rain: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191150_b34e79bc-53ac-412d-9f30-1b98bef78fd9.png", clear: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191151_b7fb966d-9c67-4989-a4a5-19c703c3a9d3.png" },
+    interview: { rain: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191152_f448abc1-eecc-4576-87fb-dc311e485e5c.png", clear: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191152_0bf2a8cf-c1dd-4d73-bdd2-d192d7ce5cd9.png" },
+    outing: { rain: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191153_0800805a-b32d-43e7-a5ce-055efddb3263.png", clear: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191153_b0f55ff0-dad5-4bec-8075-dfe1862da351.png" },
+    casual: { rain: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191153_5976e907-f331-4f0a-92fc-648d33c76091.png", clear: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191154_20cdebe0-562e-4199-987a-f335acfb5a2f.png" },
+    workout: { rain: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191200_ddd19b2f-a2c4-49da-9299-e43d54183bf7.png", clear: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191200_3caae474-ad92-4b40-b700-374ca293079b.png" },
+  };
+
   /* ---------- 렌더 ---------- */
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var lastText = "";
@@ -338,6 +348,10 @@
       if (it.why) tx.appendChild(el("div", "why", it.why));
       li.appendChild(tile); li.appendChild(tx); ul.appendChild(li);
     });
+    var wetDay = d.cond === "rain" || d.cond === "storm", pf = $("photoFig"), L = LOOKS[ev.id], purl = "";
+    if (L) { if (wetDay && r.band >= 2 && r.band <= 5) purl = L.rain; else if (!wetDay && d.cond !== "snow" && r.band >= 3 && r.band <= 4) purl = L.clear; }
+    var pim = $("photoImg"); pf.hidden = true;
+    if (purl) { pim.onload = function () { pf.hidden = false; }; pim.onerror = function () { pf.hidden = true; }; pim.src = purl; }
     $("fig").innerHTML = figure(r.items, d.cond === "rain" || d.cond === "storm");
     var pk = function (slot) { var m = r.items.filter(function (i) { return i.slot === slot && i.col; })[0]; return m ? enQ(m.col[0], m.nm) : ""; };
     var lookQ = [pk("겉옷") || pk("상의"), EN_EV[ev.id]].filter(Boolean).join(" ");
