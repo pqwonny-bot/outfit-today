@@ -345,35 +345,25 @@
   function enQ(col, nm) { return ((EN_COL[col] || "") + " " + enItem(nm)).trim(); }
   function clean(t) { return t.replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim(); }
 
-  var LOOKS = {
-    biz: { rain: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191149_5d3c4a3b-5e21-44a4-b98d-c903e7dbd891.png", clear: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191149_6211e7e6-3670-496d-b26d-baddb36a94ad.png" },
-    date: { rain: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191149_b486c786-4984-44e6-98ed-071a891d9837.png", clear: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191150_ac01e3f3-087d-4a7f-a59f-25aa94c749b4.png" },
-    formal: { rain: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191150_b34e79bc-53ac-412d-9f30-1b98bef78fd9.png", clear: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191151_b7fb966d-9c67-4989-a4a5-19c703c3a9d3.png" },
-    interview: { rain: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191152_f448abc1-eecc-4576-87fb-dc311e485e5c.png", clear: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191152_0bf2a8cf-c1dd-4d73-bdd2-d192d7ce5cd9.png" },
-    outing: { rain: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191153_0800805a-b32d-43e7-a5ce-055efddb3263.png", clear: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191153_b0f55ff0-dad5-4bec-8075-dfe1862da351.png" },
-    casual: { rain: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191153_5976e907-f331-4f0a-92fc-648d33c76091.png", clear: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191154_20cdebe0-562e-4199-987a-f335acfb5a2f.png" },
-    workout: { rain: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191200_ddd19b2f-a2c4-49da-9299-e43d54183bf7.png", clear: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_191200_3caae474-ad92-4b40-b700-374ca293079b.png" },
-  };
-
   var OB = "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/";
   var OUTFITS = {
     m: {
-      biz: { rain: OB + "hf_20261224_192405_08081e06-54a8-4bb6-aa9b-d7462085ee6b.10c12416605f6c6544ef4acf77b82e899abf6f0cca3c1ec5e17f7e6b3b5c6e2a.png", clear: OB + "hf_20261224_192406_8d096092-d100-4ad1-beb1-26167d97e30d.1ea0df76ced6785e531604125244c3dd48ca06e1b54770bf92c097d399e74ea5.png" },
-      date: { rain: OB + "hf_20261224_192356_d9f07868-910f-430e-9141-092bc17185a8.0f24c7941f4f0c658c76ea1eb6a535b6e3f2035fc34cd46e847d90e79570f275.png", clear: OB + "hf_20261224_192401_c621844a-1f8e-484d-9dd5-e170f9ee1b5c.6e0306a4734d51104f25dad6ee7131428c0e07a86f6e06d43c56ee5279bcee8d.png" },
-      formal: { rain: OB + "hf_20261224_192359_072307f7-027d-4615-93d9-ef08d94c101c.cfbc50e8f6cfba90081d081ae7219c69671103e1804c9cd499f424fd29772e67.png", clear: OB + "hf_20261224_192355_74b43026-7d01-4258-b0ca-564111d6d457.edd46f306c749f9ecdb868ff7e96a6d7c0ab9bedd2ed1a41dc53cad2978df072.png" },
-      interview: { rain: OB + "hf_20261224_192403_700432f1-f0fa-4c8a-b6c7-9a77c3e1dda5.6a8aec050fdf7ecb1e09c03fbcd7cb85e1df5773d3286d642540fbb5da9a2697.png", clear: OB + "hf_20261224_192403_c5d61035-a4ae-4171-8ea3-86122ddb5d82.8315cb7b24e8aba8becce6479896e1427ab51fc6c722a9e3757ddd9f51866fe6.png" },
-      outing: { rain: OB + "hf_20261224_192404_f6831a5a-4e01-443f-ad3d-53540a7c999a.79850be7d69a2ed3e85d769f44d13898fe61e1234fecec0269fc8243affed784.png", clear: OB + "hf_20261224_192400_4cff640d-0333-4080-9e55-febe521c9a0d.5c619bf93baecff89f894884ffc3d738c680391d8c8f3351edb7c70b445a169e.png" },
-      casual: { rain: OB + "hf_20261224_192405_17e5a05e-a696-45aa-8e19-8b41873c9927.e2e6bb072f393531cf91a40e425136bf2505136636bbaa13bd233c397edf38a1.png", clear: OB + "hf_20261224_192359_f92a36ed-bf52-4320-99c5-ccb33164ac45.f9a702f85b3ea85e1587966cb3b7aacf3d4014dc7604f9c642d945c26c8d739d.png" },
-      workout: { rain: OB + "hf_20261224_192432_1994b63c-1178-4f7e-ad2b-dfe28f91ff20.b678cb47839c25808210e429a76b4b75123e495e588a89baaaa56c41133daf58.png", clear: OB + "hf_20261224_192432_049380e0-4904-4378-9a61-3bb8d7cd64f0.dae8e593a5368a66b294844233786e847ac459e868493ac5c86c7fb8ef398a15.png" }
+      biz: { rain: OB + "hf_20261224_192405_08081e06-54a8-4bb6-aa9b-d7462085ee6b.10c12416605f6c6544ef4acf77b82e899abf6f0cca3c1ec5e17f7e6b3b5c6e2a.png", clear: OB + "hf_20261224_192406_8d096092-d100-4ad1-beb1-26167d97e30d.1ea0df76ced6785e531604125244c3dd48ca06e1b54770bf92c097d399e74ea5.png", freeze: OB + "hf_20261224_192939_3e8a6764-16a7-48cb-859d-36d875868e4d.b285ebd1d27d2cabec90173105cd915a353af2228b2eab0b0cf5f6780316a256.png", warm: OB + "hf_20261224_192943_d76740e2-17d0-43c9-98d2-6bd5fd886a50.8a346e88ffc6c6b4ddbbf2b3cec76e73f5928f1de2ed804cb028ab90af44641f.png" },
+      date: { rain: OB + "hf_20261224_192356_d9f07868-910f-430e-9141-092bc17185a8.0f24c7941f4f0c658c76ea1eb6a535b6e3f2035fc34cd46e847d90e79570f275.png", clear: OB + "hf_20261224_192401_c621844a-1f8e-484d-9dd5-e170f9ee1b5c.6e0306a4734d51104f25dad6ee7131428c0e07a86f6e06d43c56ee5279bcee8d.png", freeze: OB + "hf_20261224_192940_36015461-59f1-496d-b995-70c30219ad70.8d25db26fe33fc7096255625dd632d5e0f6589c1656d56d8171b443e5ab49627.png", warm: OB + "hf_20261224_192944_912ed660-1603-4e33-a9a5-9d6d1ee57bd5.639bd034db5337fa83098fb45f4e7eed971b2fe42a19f2ab082b8c3e3b015dff.png" },
+      formal: { rain: OB + "hf_20261224_192359_072307f7-027d-4615-93d9-ef08d94c101c.cfbc50e8f6cfba90081d081ae7219c69671103e1804c9cd499f424fd29772e67.png", clear: OB + "hf_20261224_192355_74b43026-7d01-4258-b0ca-564111d6d457.edd46f306c749f9ecdb868ff7e96a6d7c0ab9bedd2ed1a41dc53cad2978df072.png", freeze: OB + "hf_20261224_192943_e45dd385-5afa-44b4-8d87-881888e9a1e2.613f6346749f9b108daddac42f5a1a43248ad705f9470fc5f60d9049713fa02e.png", warm: OB + "hf_20261224_192938_05c540f9-5ed3-4477-9a80-f83bd60c1469.0edb35a16e082d679309be7ccd3170d518bb245a34124748e3fbc6451c0bd379.png" },
+      interview: { rain: OB + "hf_20261224_192403_700432f1-f0fa-4c8a-b6c7-9a77c3e1dda5.6a8aec050fdf7ecb1e09c03fbcd7cb85e1df5773d3286d642540fbb5da9a2697.png", clear: OB + "hf_20261224_192403_c5d61035-a4ae-4171-8ea3-86122ddb5d82.8315cb7b24e8aba8becce6479896e1427ab51fc6c722a9e3757ddd9f51866fe6.png", freeze: OB + "hf_20261224_192941_543288fa-c81d-4089-b08f-ad24716ba22c.998f26e649d7d8d4190a72e39aa4773c4393cabc242d64c3685a058eb98a2d42.png", warm: OB + "hf_20261224_192944_81b332f5-8340-44c0-9052-8f1d1767add1.fabb1b87d84ef3505b219d3aff7d49cc78a0b99f15b65cac4a791bc0bf2d206f.png" },
+      outing: { rain: OB + "hf_20261224_192404_f6831a5a-4e01-443f-ad3d-53540a7c999a.79850be7d69a2ed3e85d769f44d13898fe61e1234fecec0269fc8243affed784.png", clear: OB + "hf_20261224_192400_4cff640d-0333-4080-9e55-febe521c9a0d.5c619bf93baecff89f894884ffc3d738c680391d8c8f3351edb7c70b445a169e.png", freeze: OB + "hf_20261224_192947_07abf757-4aef-4b6c-a392-fbd1a6d34079.4e831786d5276942645a7126bd89fcdd125383d790c605dbb80f6d1e1592a278.png", warm: OB + "hf_20261224_192941_e16c3448-9348-4f3d-a077-8851d04c5ce3.054e54712496712b3d50d0b0e033568ddfd12e64adef514af400a35ba72811e4.png" },
+      casual: { rain: OB + "hf_20261224_192405_17e5a05e-a696-45aa-8e19-8b41873c9927.e2e6bb072f393531cf91a40e425136bf2505136636bbaa13bd233c397edf38a1.png", clear: OB + "hf_20261224_192359_f92a36ed-bf52-4320-99c5-ccb33164ac45.f9a702f85b3ea85e1587966cb3b7aacf3d4014dc7604f9c642d945c26c8d739d.png", freeze: OB + "hf_20261224_192939_92dca923-baa3-4a53-88a8-0515cd1e09b7.7f5f9f91d7140f8ed341fa05b789daf3324e529f62a72fb6f618ce49c30c5f2b.png", warm: OB + "hf_20261224_193010_90bcc39b-668b-4d34-974f-f410e13f000d.96db562b996669dd2741e0bf9333f9d77c5c0106607948734429ecd41dd04dca.png" },
+      workout: { rain: OB + "hf_20261224_192432_1994b63c-1178-4f7e-ad2b-dfe28f91ff20.b678cb47839c25808210e429a76b4b75123e495e588a89baaaa56c41133daf58.png", clear: OB + "hf_20261224_192432_049380e0-4904-4378-9a61-3bb8d7cd64f0.dae8e593a5368a66b294844233786e847ac459e868493ac5c86c7fb8ef398a15.png", freeze: OB + "hf_20261224_192942_e0150206-e594-47de-8269-3bbdead2f7d3.ebeaef2519ce9e61ce11d0e43f95ae9e9fdbb291dfe12ac8afc77a6443975106.png", warm: OB + "hf_20261224_193013_1ab036c4-da6f-460c-b905-7ebc5dc3f565.dd0009908d4534420b48783300453e963c70ace2857f5da6b919aa0ed6ba8b4b.png" }
     },
     f: {
-      biz: { rain: OB + "hf_20261224_192427_b21fe1d8-d65d-4753-b4a1-5e5d2c7fa53c.97c902cb722bbd39d55b08de27c8b420e2754654751112483ec0d3c56c7fb783.png", clear: OB + "hf_20261224_192430_f73709d9-3eba-47b5-b5bf-320332690d64.b5e82ce8141f5ee34c85a2d235955fea4f866f1da85f930085805e9de2ca65a0.png" },
-      date: { rain: OB + "hf_20261224_192431_4768117a-e8b2-4dd7-99b3-29f03ff2ba77.268834cfbb69cc58ee3c457888d17c0c41e5307f8a691319ad9a73e89f88e966.png", clear: OB + "hf_20261224_192430_5d6d0a23-c59e-4ae3-b417-643bb2893044.e15c81c6b6d2111de7a55dc7e0535279a0b7489a911159ccaf2dbb0619d85eaa.png" },
-      formal: { rain: OB + "hf_20261224_192427_602d2d20-cdb5-4681-9e94-84e228223687.bf0c14592965a9cf2b85304c33dc0211dc628d506832149883e782538ba905c3.png", clear: OB + "hf_20261224_192428_c033ffb2-9fe3-4ab6-8ac4-1b6dce4e1087.2de25e2afa4f2c14649ca1f16bf0eb1ad769a693f610c71d37e4df47f8f8ad60.png" },
-      interview: { rain: OB + "hf_20261224_192426_cafd1463-8d53-4734-9a0a-8c12da3e8b77.1315b9bacc2471d0f072bafafac37060fa72fbaa92ef191f960170415be16096.png", clear: OB + "hf_20261224_192429_d3a1818b-7ceb-45c2-9bc9-109d63f7d110.a42b48014bb11e8fe06fc516ce5a327a81296254a2e33aa908d163f9f4b4ada5.png" },
-      outing: { rain: OB + "hf_20261224_192432_4e8d6dc4-6bff-42dc-bd6f-11b134bc1af5.6e4f521a4f84fa9dba3285e95be153e1fcff577044c52c9595a11934e1a251b9.png", clear: OB + "hf_20261224_192428_695aedaa-61f4-4618-8625-3685cb8223e8.209205006baa4423f8ff250549e615167ce759b5be45b2f65d0d69a4dfc98e5f.png" },
-      casual: { rain: OB + "hf_20261224_192445_fa9c54fe-cdbd-41ee-8b58-297cb93a0e89.3db8aa930bc120cbf29bed0fa0c2b86cc2f6646df2db7409c37cc352730a3dc3.png", clear: OB + "hf_20261224_192445_b37c94c1-8138-48a6-bcbc-e46c463ef73d.d4bc42b5300b5bc44f604af2f7e61dfedb550af4f53e115a1b649c858cb50c21.png" },
-      workout: { rain: OB + "hf_20261224_192446_8f413258-58b9-4266-8d10-c2bf70754ebe.861b0255b9c560ff5123eb3eec51167d96f6495605af26550255bce24652d011.png", clear: OB + "hf_20261224_192443_e6264ad7-14e8-4c30-a280-ee039b386101.e637178f45ff6f3dbef46fbed889d207232036570c48ee7570c76dda39d31752.png" }
+      biz: { rain: OB + "hf_20261224_192427_b21fe1d8-d65d-4753-b4a1-5e5d2c7fa53c.97c902cb722bbd39d55b08de27c8b420e2754654751112483ec0d3c56c7fb783.png", clear: OB + "hf_20261224_192430_f73709d9-3eba-47b5-b5bf-320332690d64.b5e82ce8141f5ee34c85a2d235955fea4f866f1da85f930085805e9de2ca65a0.png", freeze: OB + "hf_20261224_193011_ad1ab11f-000a-4f5a-8a14-ab097d6046b9.6eb740d92681a6d092227e85d126cb97ed7e266e85dddc30e01fc91f078325b1.png", warm: OB + "hf_20261224_193011_3d0924a0-bdd4-4d67-8338-deca8a1708b0.b6edd97ccb08ffd7e154a2f736bd54d74e8fdf3851a89137621c6e56c23dd5c7.png" },
+      date: { rain: OB + "hf_20261224_192431_4768117a-e8b2-4dd7-99b3-29f03ff2ba77.268834cfbb69cc58ee3c457888d17c0c41e5307f8a691319ad9a73e89f88e966.png", clear: OB + "hf_20261224_192430_5d6d0a23-c59e-4ae3-b417-643bb2893044.e15c81c6b6d2111de7a55dc7e0535279a0b7489a911159ccaf2dbb0619d85eaa.png", freeze: OB + "hf_20261224_193010_59bb8ef6-6ca4-450b-a236-aa95e4dac908.1e704f51dd7b06037dce5ca8757b0e1f828ea9983a00d598d1595eabf5d091f1.png", warm: OB + "hf_20261224_193016_4fb795c3-3d3b-44fe-9dcd-62b57e817cd1.03c06b56238c2c93932c336d3d303301bbbe03b3afa227daa916bb075e886ff3.png" },
+      formal: { rain: OB + "hf_20261224_192427_602d2d20-cdb5-4681-9e94-84e228223687.bf0c14592965a9cf2b85304c33dc0211dc628d506832149883e782538ba905c3.png", clear: OB + "hf_20261224_192428_c033ffb2-9fe3-4ab6-8ac4-1b6dce4e1087.2de25e2afa4f2c14649ca1f16bf0eb1ad769a693f610c71d37e4df47f8f8ad60.png", freeze: OB + "hf_20261224_193013_35963e50-05e9-41c5-b398-607eb8689f3f.33e3b13e85f9f3bd4fabaa5334a522e6f088b78de693ef32045dd779c221b761.png", warm: OB + "hf_20261224_193015_d9a51db2-3d97-459d-87be-0928a15f2b90.f3a03ef37de466058b020e8dce4a110722c5f08550582e6547a3ff87ce4b3418.png" },
+      interview: { rain: OB + "hf_20261224_192426_cafd1463-8d53-4734-9a0a-8c12da3e8b77.1315b9bacc2471d0f072bafafac37060fa72fbaa92ef191f960170415be16096.png", clear: OB + "hf_20261224_192429_d3a1818b-7ceb-45c2-9bc9-109d63f7d110.a42b48014bb11e8fe06fc516ce5a327a81296254a2e33aa908d163f9f4b4ada5.png", freeze: OB + "hf_20261224_193010_48032760-ba74-446d-ac2a-87553f7e09b2.ec35ff0a2c3552cde736faf46bbb4efb9fc6755a5219dbc5c71c94fa831def81.png", warm: OB + "hf_20261224_193022_ca0ccd80-8e27-4b0d-99fe-7b686ea36e51.0db6cc7ed7f9863576d272c426f3b9aa11772f9e994d06a05110fe2c2ed5f878.png" },
+      outing: { rain: OB + "hf_20261224_192432_4e8d6dc4-6bff-42dc-bd6f-11b134bc1af5.6e4f521a4f84fa9dba3285e95be153e1fcff577044c52c9595a11934e1a251b9.png", clear: OB + "hf_20261224_192428_695aedaa-61f4-4618-8625-3685cb8223e8.209205006baa4423f8ff250549e615167ce759b5be45b2f65d0d69a4dfc98e5f.png", freeze: OB + "hf_20261224_193014_f632a970-f396-47b3-bf18-915156143ca9.e6ebadd48bf9b40f979a152a390a5fa1c29f51417b1e1f6d4fade88b1acec324.png", warm: OB + "hf_20261224_193021_997f8b74-9688-4fe7-a2c3-c94604a0e389.57f9e559f5e2f4d1a78c5f79bd19b3c5e99c52034d5947881516a9e9016317d2.png" },
+      casual: { rain: OB + "hf_20261224_192445_fa9c54fe-cdbd-41ee-8b58-297cb93a0e89.3db8aa930bc120cbf29bed0fa0c2b86cc2f6646df2db7409c37cc352730a3dc3.png", clear: OB + "hf_20261224_192445_b37c94c1-8138-48a6-bcbc-e46c463ef73d.d4bc42b5300b5bc44f604af2f7e61dfedb550af4f53e115a1b649c858cb50c21.png", freeze: OB + "hf_20261224_193015_a2cc1e29-58bf-4ab5-a815-d6a31808f00d.bce1866af3d3c38a93024f266dcbd2d422087c2f7d012e8ce86d5bdf82c6071f.png", warm: OB + "hf_20261224_193021_d7df764e-525a-4c7b-ac41-1c37504beed9.b4731bf8fd4723cd3abc20a6f9ea541295a9e5501e4acde3989f73d2075e4986.png" },
+      workout: { rain: OB + "hf_20261224_192446_8f413258-58b9-4266-8d10-c2bf70754ebe.861b0255b9c560ff5123eb3eec51167d96f6495605af26550255bce24652d011.png", clear: OB + "hf_20261224_192443_e6264ad7-14e8-4c30-a280-ee039b386101.e637178f45ff6f3dbef46fbed889d207232036570c48ee7570c76dda39d31752.png", freeze: OB + "hf_20261224_193015_9841e638-f9ea-40c0-8f73-cb3221c011ae.1a7fae5a4164622e80efa1f1a854fa219f966302a675c36d8f5d9c90bcc54b04.png", warm: OB + "hf_20261224_193018_f87d2c4c-5dac-4a6c-9c6d-3b4595eab3a6.0e490275d3a01ab942d1c11acc50ca69fdcdaa9e9d32d086bccd074f1284aa29.png" }
     }
   };
 
@@ -381,22 +371,25 @@
     { id: "m", label: "남자", url: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_192159_33c2b309-a8d9-4805-847d-9a815cc62cc8.png" },
     { id: "f", label: "여자", url: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_192200_5b734da8-f7c1-4e1c-98ad-c8db3819ec82.png" }
   ];
-  S.char = "m"; sv = store("of.char"); if (sv === "m" || sv === "f") S.char = sv;
-  function buildChars() {
-    var box = $("chars"); box.textContent = "";
+  S.char = null; sv = store("of.char"); if (sv === "m" || sv === "f") S.char = sv;
+  function charObj() { return CHARS.filter(function (c) { return c.id === S.char; })[0] || CHARS[0]; }
+  function buildChars(boxId, after) {
+    var box = $(boxId); if (!box) return; box.textContent = "";
     CHARS.forEach(function (c) {
       var bt = el("button", "charbtn"); bt.type = "button"; bt.setAttribute("role", "radio");
       bt.setAttribute("aria-checked", c.id === S.char ? "true" : "false");
-      var im = el("img"); im.alt = c.label + " 캐릭터 (흰 티셔츠, 청바지)"; im.src = c.url; im.loading = "lazy";
+      var im = el("img"); im.alt = c.label + " 캐릭터"; im.src = c.url; im.loading = "lazy";
       im.onerror = function () { im.style.visibility = "hidden"; };
       bt.appendChild(im); bt.appendChild(el("span", null, c.label));
       bt.addEventListener("click", function () {
-        S.char = c.id; store("of.char", c.id); renderLook();
+        S.char = c.id; store("of.char", c.id);
         Array.prototype.forEach.call(box.children, function (x) { x.setAttribute("aria-checked", x === bt ? "true" : "false"); });
+        renderLook(); if (after) after();
       });
       box.appendChild(bt);
     });
   }
+  function showWelcome(on) { var w = $("welcome"); if (w) w.hidden = !on; document.body.style.overflow = on ? "hidden" : ""; }
 
   /* ---------- 렌더 ---------- */
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -443,14 +436,16 @@
       if (it.why) tx.appendChild(el("div", "why", it.why));
       li.appendChild(tile); li.appendChild(tx); ul.appendChild(li);
     });
-    var wetDay = d.cond === "rain" || d.cond === "storm", pf = $("photoFig"), L = LOOKS[ev.id], purl = "";
-    if (L) { if (wetDay && r.band >= 2 && r.band <= 5) purl = L.rain; else if (!wetDay && d.cond !== "snow" && r.band >= 3 && r.band <= 4) purl = L.clear; }
-    var pim = $("photoImg"); pf.hidden = true;
-    if (purl) { pim.onload = function () { pf.hidden = false; }; pim.onerror = function () { pf.hidden = true; }; pim.src = purl; }
-    var of = $("outfitFig"), oim = $("outfitImg"), OU = OUTFITS[S.char] && OUTFITS[S.char][ev.id], ourl = "";
-    if (OU) { if (wetDay && r.band >= 2 && r.band <= 5) ourl = OU.rain; else if (!wetDay && d.cond !== "snow" && r.band >= 3 && r.band <= 4) ourl = OU.clear; }
-    if (of && oim) { of.hidden = true; if (ourl) { oim.onload = function () { of.hidden = false; }; oim.onerror = function () { of.hidden = true; }; oim.src = ourl; } }
-    $("fig").innerHTML = figure(r.items, d.cond === "rain" || d.cond === "storm", ev.id);
+    var wetDay = d.cond === "rain" || d.cond === "storm", band = r.band, tier;
+    if (wetDay) tier = band <= 1 ? "freeze" : "rain";
+    else if (d.cond === "snow" || band <= 2) tier = "freeze";
+    else if (band <= 4) tier = "clear";
+    else tier = "warm";
+    var CH = charObj(), OU = OUTFITS[CH.id] && OUTFITS[CH.id][ev.id], fig = $("fig");
+    fig.textContent = "";
+    var oim = el("img"); oim.alt = "추천 착장을 입은 내 캐릭터"; oim.src = (OU && OU[tier]) || CH.url;
+    oim.onerror = function () { if (oim.src !== CH.url) oim.src = CH.url; };
+    fig.appendChild(oim);
     var pk = function (slot) { var m = r.items.filter(function (i) { return i.slot === slot && i.col; })[0]; return m ? enQ(m.col[0], m.nm) : ""; };
     var lookQ = [pk("겉옷") || pk("상의"), EN_EV[ev.id]].filter(Boolean).join(" ");
     $("photo").href = imgSearch(lookQ);
@@ -515,7 +510,7 @@
       } catch (e) { setStatus("위치를 가져오지 못했어요. 도시를 직접 골라 주세요."); }
       setTimeout(function () { if (!done) setStatus("위치를 가져오지 못했어요. 도시를 직접 골라 주세요."); }, 9000);
     });
-    buildEvents(); buildChars();
+    buildEvents(); buildChars("chars"); buildChars("welcomeChars", function () { showWelcome(false); }); showWelcome(!S.char);
     buildSeg("conds", Object.keys(COND).map(function (k) { return [k, COND[k].label]; }), function () { return days[S.day].cond; }, function (v) { days[S.day].cond = v; days[S.day].src = "직접 입력"; renderWeather(); renderLook(); });
     Array.prototype.forEach.call($("conds").children, function (b, i) { b.dataset.c = Object.keys(COND)[i]; });
     buildSeg("sens", [[-1, "추위를 많이 타요"], [0, "비슷해요"], [1, "더위를 많이 타요"]], function () { return S.sens; }, function (v) { S.sens = v; store("of.sens", String(v)); renderWeather(); renderLook(); });

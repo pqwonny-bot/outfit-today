@@ -47,28 +47,21 @@
     <div class="chips" id="events" role="radiogroup" aria-labelledby="evLab"></div>
   </section>
 
-  <section class="charsec" aria-labelledby="chLab">
-    <h2 id="chLab">내 캐릭터</h2>
-    <div class="chars" id="chars" role="radiogroup" aria-labelledby="chLab"></div>
-    <p class="chnote">선택한 캐릭터가 추천 착장을 입은 모습으로 보여드려요. (비 오는 날, 쌀쌀한 맑은 날 기준)</p>
-  </section>
-
   <section class="look" aria-live="polite">
     <div class="lookhead">
       <div><h2 id="lookTitle">출근 착장</h2>
       <p class="say" id="say"></p></div>
       <div class="fig" id="fig"></div>
     </div>
-    <figure class="photo" id="outfitFig" hidden><img id="outfitImg" alt="내 캐릭터가 추천 착장을 입은 모습" loading="lazy"><figcaption>내 캐릭터가 입은 추천 착장이에요. AI 이미지라 실제 옷과 조금 다를 수 있어요.</figcaption></figure>
-    <figure class="photo" id="photoFig" hidden><img id="photoImg" alt="추천 착장 예시 이미지" loading="lazy"><figcaption>AI로 만든 예시 이미지예요. 실제 옷과 조금 다를 수 있어요.</figcaption></figure>
     <ul class="items" id="items"></ul>
     <div class="notes" id="notes"></div>
     <div class="bar"><a class="btn" id="photo" target="_blank" rel="noopener noreferrer" href="#">Pinterest에서 이 룩 보기</a><button class="btn ghost" id="copy" type="button">추천 문장 복사</button></div>
   </section>
 
   <details class="manual" id="manual">
-    <summary>날씨 직접 입력 · 체감 설정</summary>
+    <summary>설정 · 날씨 직접 입력</summary>
     <div class="ctl">
+      <div class="field"><span class="lab" id="chLab">내 캐릭터</span><div class="chars" id="chars" role="radiogroup" aria-labelledby="chLab"></div></div>
       <div class="row"><label for="hiR">최고기온</label><input id="hiR" type="range" min="-15" max="40" step="1"><output id="hiO"></output></div>
       <div class="row"><label for="loR">최저기온</label><input id="loR" type="range" min="-15" max="40" step="1"><output id="loO"></output></div>
       <div class="row"><label for="windR">바람</label><input id="windR" type="range" min="0" max="60" step="1"><output id="windO"></output></div>
@@ -78,6 +71,9 @@
     </div>
   </details>
 </main>
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden>
+  <div class="wbox"><h2 id="wTitle">나만의 캐릭터를 골라주세요</h2><p>고른 캐릭터가 매일 추천 착장을 입고 나와요. 나중에 설정에서 바꿀 수 있어요.</p><div class="chars" id="welcomeChars" role="radiogroup" aria-labelledby="wTitle"></div></div>
+</div>
 <script src="app.js"></script>
 </body>
 </html>
