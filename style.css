@@ -177,3 +177,15 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .stage { display: flex; justify-content: center; }
 .stage .fig { width: min(100%, 320px); }
 .stage .fig img { aspect-ratio: 3 / 4; object-fit: contain; }
+
+.cal { display: flex; flex-direction: column; gap: 8px; }
+.calhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.calhead h2 { margin: 0; }
+.calbtns { display: flex; gap: 8px; }
+.calbtns .btn { padding: 8px 12px; font-size: .8125rem; cursor: pointer; }
+.calnote { margin: 0; font-size: .8125rem; color: var(--muted); }
+.callist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.callist li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.callist .tm { font-size: .75rem; color: var(--muted); min-width: 46px; }
+.callist .tt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.callist .tag { border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 999px; padding: 4px 10px; font-size: .75rem; cursor: pointer; }

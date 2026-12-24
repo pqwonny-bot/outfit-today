@@ -391,18 +391,133 @@
   }
   function showWelcome(on) { var w = $("welcome"); if (w) w.hidden = !on; document.body.style.overflow = on ? "hidden" : ""; }
 
+
+  /* ---------- 캘린더(.ics 가져오기) ---------- */
+  var KW = [
+    ["interview", /면접|interview/i], ["formal", /결혼|웨딩|장례|조문|돌잔치|wedding|funeral/i],
+    ["date", /데이트|소개팅|기념일|디너|date\b|dinner/i], ["outing", /여행|나들이|소풍|캠핑|등산|트립|trip|travel|hike/i],
+    ["workout", /운동|헬스|러닝|요가|필라테스|수영|gym|run\b|workout|yoga/i],
+    ["biz", /회의|미팅|출근|발표|고객|업무|상담|보고|프레젠|meeting|client|review|sync/i],
+    ["casual", /약속|친구|모임|브런치|카페|영화|쇼핑|점심|저녁|파티|brunch|lunch/i]
+  ];
+  var RANK = ["interview", "formal", "date", "outing", "workout", "biz", "casual"];
+  var calEvents = [], calOv = {};
+  try { calEvents = JSON.parse(store("of.cal") || "[]"); calOv = JSON.parse(store("of.calov") || "{}"); } catch (e) {}
+  function classify(ev, date) {
+    if (calOv[ev.uid]) return calOv[ev.uid];
+    var t = ev.title + " " + (ev.loc || "");
+    for (var i = 0; i < KW.length; i++) if (KW[i][1].test(t)) return KW[i][0];
+    var wk = date.getDay() === 0 || date.getDay() === 6;
+    return wk ? "casual" : "biz";
+  }
+  function icsDate(v, params) {
+    var m = /^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)(\d\d)?(Z)?)?$/.exec(v); if (!m) return null;
+    if (!m[4]) return { d: new Date(+m[1], +m[2] - 1, +m[3]), allDay: true };
+    if (m[7]) return { d: new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0))), allDay: false };
+    return { d: new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)), allDay: false };
+  }
+  function parseICS(text) {
+    var lines = text.replace(/\r\n?/g, "\n").replace(/\n[ \t]/g, "").split("\n"), out = [], cur = null;
+    lines.forEach(function (ln, idx) {
+      if (ln === "BEGIN:VEVENT") { cur = { title: "", loc: "", uid: "", rr: "" }; return; }
+      if (ln === "END:VEVENT") { if (cur && cur.start) { if (!cur.uid) cur.uid = "e" + out.length + "_" + cur.title; out.push(cur); } cur = null; return; }
+      if (!cur) return;
+      var c = ln.indexOf(":"); if (c < 0) return;
+      var key = ln.slice(0, c).split(";")[0].toUpperCase(), val = ln.slice(c + 1);
+      if (key === "SUMMARY") cur.title = val.replace(/\\,/g, ",").replace(/\\n/gi, " ");
+      else if (key === "LOCATION") cur.loc = val.replace(/\\,/g, ",");
+      else if (key === "UID") cur.uid = val;
+      else if (key === "RRULE") cur.rr = val;
+      else if (key === "STATUS" && val === "CANCELLED") cur.cancel = true;
+      else if (key === "DTSTART") { var p = icsDate(val); if (p) { cur.start = p.d.getTime(); cur.allDay = p.allDay; } }
+    });
+    return out.filter(function (e) { return !e.cancel; }).slice(0, 800);
+  }
+  function sameDay(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+  function occurs(e, day) {
+    var st = new Date(e.start), d0 = new Date(day.getFullYear(), day.getMonth(), day.getDate());
+    if (!e.rr) return sameDay(st, day);
+    if (d0 < new Date(st.getFullYear(), st.getMonth(), st.getDate())) return false;
+    var r = {}; e.rr.split(";").forEach(function (p) { var kv = p.split("="); r[kv[0]] = kv[1]; });
+    if (r.UNTIL) { var u = icsDate(r.UNTIL.replace(/Z$/, "")); if (u && d0 > u.d) return false; }
+    var days = Math.round((d0 - new Date(st.getFullYear(), st.getMonth(), st.getDate())) / 864e5), iv = +(r.INTERVAL || 1);
+    if (r.FREQ === "DAILY") return days % iv === 0;
+    if (r.FREQ === "WEEKLY") {
+      var names = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
+      var okDay = r.BYDAY ? r.BYDAY.split(",").some(function (x) { return x.slice(-2) === names[day.getDay()]; }) : st.getDay() === day.getDay();
+      return okDay && Math.floor(days / 7) % iv === 0;
+    }
+    if (r.FREQ === "MONTHLY") return st.getDate() === day.getDate();
+    if (r.FREQ === "YEARLY") return st.getDate() === day.getDate() && st.getMonth() === day.getMonth();
+    return false;
+  }
+  function dayDate() { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + S.day); return d; }
+  function dayEvents() {
+    var dd = dayDate();
+    return calEvents.filter(function (e) { return occurs(e, dd); }).sort(function (a, b) {
+      var ta = new Date(a.start), tb = new Date(b.start);
+      return (a.allDay ? -1 : ta.getHours() * 60 + ta.getMinutes()) - (b.allDay ? -1 : tb.getHours() * 60 + tb.getMinutes());
+    });
+  }
+  function autoEv() {
+    if (!calEvents.length) return false;
+    var dd = dayDate(), list = dayEvents().filter(function (e) { return !e.allDay; }), best = null;
+    list.forEach(function (e) { var t = classify(e, dd); if (!best || RANK.indexOf(t) < RANK.indexOf(best)) best = t; });
+    if (best) { S.ev = best; store("of.ev", best); syncEvChips(); return true; }
+    return false;
+  }
+  function syncEvChips() {
+    var box = $("events"); if (!box) return;
+    EVENTS.forEach(function (e, i) { if (box.children[i]) box.children[i].setAttribute("aria-checked", e.id === S.ev ? "true" : "false"); });
+  }
+  function evLabel(id) { return EVENTS.filter(function (e) { return e.id === id; })[0].label; }
+  function renderCal() {
+    var ul = $("calList"), note = $("calNote"), dd = dayDate(); ul.textContent = "";
+    $("icsClear").hidden = !calEvents.length;
+    if (!calEvents.length) { note.textContent = "구글·애플·아웃룩 캘린더에서 내보낸 .ics 파일을 가져오면, 그날 일정에 맞춰 착장을 추천해요. 파일은 이 기기에만 저장돼요."; return; }
+    var list = dayEvents();
+    if (!list.length) { note.textContent = "이 날은 가져온 일정이 없어요. 위에서 직접 고르세요."; return; }
+    var timed = list.filter(function (e) { return !e.allDay; });
+    note.textContent = timed.length ? "일정이 여러 개면 가장 격식 있는 일정에 맞춰요. 분류가 틀리면 오른쪽 버튼을 눌러 바꾸세요." : "종일 일정만 있어서 위 일정 선택은 그대로예요.";
+    list.forEach(function (e) {
+      var li = el("li"), st = new Date(e.start);
+      li.appendChild(el("span", "tm", e.allDay ? "종일" : ("0" + st.getHours()).slice(-2) + ":" + ("0" + st.getMinutes()).slice(-2)));
+      li.appendChild(el("span", "tt", e.title || "(제목 없음)"));
+      var tg = el("button", "tag", evLabel(classify(e, dd))); tg.type = "button";
+      tg.addEventListener("click", function () {
+        var cur = classify(e, dd), nx = EVENTS[(EVENTS.map(function (x) { return x.id; }).indexOf(cur) + 1) % EVENTS.length].id;
+        calOv[e.uid] = nx; store("of.calov", JSON.stringify(calOv)); autoEv(); renderCal(); renderWeather(); renderLook();
+      });
+      li.appendChild(tg); ul.appendChild(li);
+    });
+  }
+  function initCal() {
+    var f = $("icsFile");
+    f.addEventListener("change", function () {
+      var file = f.files && f.files[0]; if (!file) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        var ev = parseICS(String(rd.result || ""));
+        if (!ev.length) { $("calNote").textContent = "일정을 읽지 못했어요. .ics 파일이 맞는지 확인해 주세요."; return; }
+        calEvents = ev; store("of.cal", JSON.stringify(ev)); autoEv(); renderCal(); renderWeather(); renderLook();
+      };
+      rd.readAsText(file); f.value = "";
+    });
+    $("icsClear").addEventListener("click", function () { calEvents = []; calOv = {}; store("of.cal", "[]"); store("of.calov", "{}"); renderCal(); });
+  }
+
   /* ---------- 렌더 ---------- */
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var lastText = "";
 
-  function renderAll() { renderTabs(); renderWeather(); renderLook(); syncManual(); }
+  function renderAll() { renderTabs(); renderWeather(); renderLook(); renderCal(); syncManual(); }
 
   function renderTabs() {
     var box = $("days"); box.textContent = "";
     days.forEach(function (d, i) {
       var b = el("button", null, d.label); b.type = "button"; b.setAttribute("role", "tab");
       b.setAttribute("aria-selected", i === S.day ? "true" : "false");
-      b.addEventListener("click", function () { S.day = i; renderAll(); });
+      b.addEventListener("click", function () { S.day = i; autoEv(); renderAll(); });
       box.appendChild(b);
     });
   }
@@ -510,7 +625,7 @@
       } catch (e) { setStatus("위치를 가져오지 못했어요. 도시를 직접 골라 주세요."); }
       setTimeout(function () { if (!done) setStatus("위치를 가져오지 못했어요. 도시를 직접 골라 주세요."); }, 9000);
     });
-    buildEvents(); buildChars("chars"); buildChars("welcomeChars", function () { showWelcome(false); }); showWelcome(!S.char);
+    buildEvents(); initCal(); autoEv(); syncEvChips(); buildChars("chars"); buildChars("welcomeChars", function () { showWelcome(false); }); showWelcome(!S.char);
     buildSeg("conds", Object.keys(COND).map(function (k) { return [k, COND[k].label]; }), function () { return days[S.day].cond; }, function (v) { days[S.day].cond = v; days[S.day].src = "직접 입력"; renderWeather(); renderLook(); });
     Array.prototype.forEach.call($("conds").children, function (b, i) { b.dataset.c = Object.keys(COND)[i]; });
     buildSeg("sens", [[-1, "추위를 많이 타요"], [0, "비슷해요"], [1, "더위를 많이 타요"]], function () { return S.sens; }, function (v) { S.sens = v; store("of.sens", String(v)); renderWeather(); renderLook(); });
