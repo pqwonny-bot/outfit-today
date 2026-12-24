@@ -314,14 +314,18 @@
     umbrella: function (p, d) { return p("M5 25Q24 -3 43 25Q37 21 31 25Q24 21 17 25Q11 21 5 25Z") + d("M24 4V25M24 25V38Q24 42 20 42") ; },
     scarf: function (p, d) { return p("M9 11Q24 23 39 11V20Q24 32 9 20Z") + p("M26 24L30 43H38L34 22Z") + d("M12 15Q24 25 36 15M29 36H35"); },
     hat: function (p, d) { return p("M11 29Q11 10 24 10Q37 10 37 29Z") + p("M9 29H39V35H9Z") + d("M17 29V18M24 29V15M31 29V18"); },
+    skirt: function (p, d) { return p("M17 7H31L38 41H10Z") + d("M17 12H31M21 12L17 41M27 12L31 41"); },
+    onepiece: function (p, d) { return p("M18 5L24 9L30 5L36 11L32 17V22L39 43H9L16 22V17L12 11Z") + d("M18 5Q24 13 30 5M16 22H32"); },
+    tie: function (p, d) { return p("M20 6H28L30 12L27 15L31 36L24 43L17 36L21 15L18 12Z") + d("M21 15H27M19 25L29 20M18 33L30 27"); },
+    bag: function (p, d) { return p("M9 19H39L42 41H6Z") + d("M17 19Q17 8 24 8Q31 8 31 19"); },
     sunglass: function (p, d) { return p("M7 19H21V28Q21 33 14 33Q7 33 7 28Z") + p("M27 19H41V28Q41 33 34 33Q27 33 27 28Z") + d("M21 21Q24 19 27 21"); }
   };
   function iconKind(slot, nm) {
     if (slot === "겉옷") return /트렌치/.test(nm) ? "trench" : /레인코트|레인재킷|우비/.test(nm) ? "raincoat" : /패딩|푸퍼/.test(nm) ? "puffer" : /블레이저|수트 재킷/.test(nm) ? "blazer" : /가디건/.test(nm) ? "cardi" : /코트/.test(nm) ? "coat" : "jacket";
-    if (slot === "상의") return /터틀넥/.test(nm) ? "turtle" : /니트|맨투맨|후디|플리스|이너/.test(nm) ? "knit" : /셔츠|폴로/.test(nm) ? "shirt" : "tee";
-    if (slot === "하의") return /반바지|쇼츠/.test(nm) ? "shorts" : /레깅스/.test(nm) ? "leggings" : /조거|트레이닝/.test(nm) ? "jogger" : /데님|코듀로이|청/.test(nm) ? "jeans" : "slacks";
-    if (slot === "신발") return /레인부츠|장화/.test(nm) ? "rainboot" : /부츠|워커/.test(nm) ? "boot" : /스니커즈|러닝화/.test(nm) ? "sneaker" : /샌들/.test(nm) ? "sandal" : "dress";
-    return /우산|레인코트/.test(nm) ? "umbrella" : /목도리|스카프|머플러/.test(nm) ? "scarf" : /장갑|모자|비니/.test(nm) ? "hat" : /선글라스/.test(nm) ? "sunglass" : "umbrella";
+    if (slot === "상의") return /원피스/.test(nm) ? "onepiece" : /(재킷|블레이저) \+|트위드 재킷/.test(nm) && !/^드레스 셔츠/.test(nm) ? "blazer" : /카디건/.test(nm) ? "cardi" : /블라우스/.test(nm) ? "shirt" : /터틀넥/.test(nm) ? "turtle" : /니트|맨투맨|후디|후드|플리스|이너/.test(nm) ? "knit" : /셔츠|폴로/.test(nm) ? "shirt" : "tee";
+    if (slot === "하의") return /스커트|치마/.test(nm) ? "skirt" : /반바지|쇼츠/.test(nm) ? "shorts" : /레깅스/.test(nm) ? "leggings" : /조거|트레이닝/.test(nm) ? "jogger" : /데님|코듀로이|청/.test(nm) ? "jeans" : "slacks";
+    if (slot === "신발") return /레인부츠|장화/.test(nm) ? "rainboot" : /부츠|워커/.test(nm) ? "boot" : /스니커즈|러닝화|운동화/.test(nm) ? "sneaker" : /샌들/.test(nm) ? "sandal" : "dress";
+    return /우산|레인코트/.test(nm) ? "umbrella" : /목도리|스카프|머플러/.test(nm) ? "scarf" : /장갑|모자|비니/.test(nm) ? "hat" : /선글라스|안경/.test(nm) ? "sunglass" : /넥타이/.test(nm) ? "tie" : /타이츠/.test(nm) ? "leggings" : /액세서리|가방/.test(nm) ? "bag" : "umbrella";
   }
   function itemIcon(it) {
     if (!it.col) return SLOT_ICON[it.ico];
@@ -554,9 +558,45 @@
     if (ev.id === "formal" || ev.id === "interview") return c.style === "smart";
     return c.style === (ev.st === 0 ? "smart" : (ev.st === 1 ? "casual" : "sport"));
   }
+  var LOOKS = null, lookOff = {};
+  function lookKey(ev) { return S.day + "|" + ev.id + "|" + S.char + "|" + (S.age || ""); }
+  // 내 나이대 코디 → 트렌드 조합(null) → 다른 나이대 코디 순서. 기본값은 앞쪽에서 날짜마다 바뀌어요.
+  function lookPick(r, ev) {
+    if (!S.trendOn || !LOOKS) return null;
+    var mine = [], rest = [];
+    LOOKS.looks.forEach(function (l) {
+      if (l.g !== S.char || l.ev.indexOf(ev.id) < 0 || r.band < l.bands[0] || r.band > l.bands[1]) return;
+      (!l.age || (S.age && l.age.indexOf(+S.age) >= 0) ? mine : rest).push(l);
+    });
+    if (!mine.length && !rest.length) return null;
+    if (ev.id !== "formal" && ev.id !== "interview") mine.push(null);
+    var all = mine.concat(rest), now = new Date(), seed = Math.floor((now.getTime() - now.getTimezoneOffset() * 6e4) / 864e5) + S.day;
+    var i = (seed % mine.length + (lookOff[lookKey(ev)] || 0)) % all.length;
+    return { look: all[i], n: all.length, i: i };
+  }
+  function applyLook(r, d, l) {
+    var wet = d.cond === "rain" || d.cond === "storm", snow = d.cond === "snow", kept = false;
+    ["겉옷", "상의", "하의", "신발", "소품"].forEach(function (slot) {
+      var x = l.items[slot]; if (!x) return;
+      if ((wet && (slot === "겉옷" || slot === "신발" || slot === "소품")) || (snow && slot === "신발")) { kept = true; return; }
+      var it = r.items.filter(function (i) { return i.slot === slot; })[0];
+      if (!it) { it = { slot: slot, ico: "acc" }; r.items.push(it); }
+      it.look = true; it.nm = x.text; it.why = x.fill === "item" ? "글에 없는 부분이라 무난하게 채웠어요" : x.fill === "col" ? "색은 글에 없어서 무난하게 골랐어요" : "";
+      if (x.none) { it.none = 1; it.col = null; } else { it.none = 0; it.col = x.col; }
+    });
+    // 코디에 소품이 없으면 트렌드 소품을 섞지 않고, 추울 때만 무난한 목도리·장갑을 남겨요
+    r.items.forEach(function (it) {
+      if (it.slot !== "소품" || it.look || wet) return;
+      it.look = true;
+      if (r.band <= 2) { it.nm = "목도리 · 장갑"; it.col = K.mgy; it.why = "추워서 더한 소품이에요"; }
+    });
+    if (kept) r.notes.unshift(wet ? "비가 와서 겉옷·신발·소품은 방수로 바꿨어요." : "눈이 와서 신발은 방한 부츠로 바꿨어요.");
+  }
   function personalize(r, d, ev) {
+    var lp = lookPick(r, ev); r.lp = lp;
+    if (lp && lp.look) applyLook(r, d, lp.look);
     var wet = d.cond === "rain" || d.cond === "storm", tr = tierOf(r.band), seed = new Date().getDate() + S.day;
-    var picks = TRENDS ? TRENDS.picks.filter(function (p) { return (p.g === "all" || p.g === S.char) && r.band >= p.bands[0] && r.band <= p.bands[1] && p.ev.indexOf(ev.id) >= 0 && !(wet && (p.slot === "겉옷" || p.slot === "신발")); }) : [];
+    var picks = TRENDS ? TRENDS.picks.filter(function (p) { return (p.g === "all" || p.g === S.char) && r.band >= p.bands[0] && r.band <= p.bands[1] && p.ev.indexOf(ev.id) >= 0 && !(wet && (p.slot === "겉옷" || p.slot === "신발" || p.slot === "소품")) && !(d.cond === "snow" && p.slot === "신발"); }) : [];
     var any = false, appliedT = false;
     r.items.forEach(function (it, idx) {
       if (it.none) return;
@@ -567,6 +607,7 @@
         var m = c[seed % c.length]; any = true;
         it.mine = true; it.nm = (m.brand ? m.brand + " " : "") + m.name; it.col = m.col; it.photo = m.photo || ""; it.why = "내 옷장에서 골랐어요";
       } else {
+        if (it.look) return;
         var t = S.trendOn ? picks.filter(function (p) { return p.slot === it.slot; }) : [];
         if (t.length && (ev.id === "formal" || ev.id === "interview" || ev.id === "workout")) { var mn = Math.min.apply(null, t.map(function (p) { return p.ev.length; })); t = t.filter(function (p) { return p.ev.length === mn; }); }
         if (t.length) {
@@ -576,7 +617,13 @@
       }
     });
     r.mineUsed = any; r.trendUsed = appliedT;
-    if (TRENDS && TRENDS.tips) TRENDS.tips.forEach(function (tp) { if (tp.ev.indexOf(ev.id) >= 0 && (tp.g === "all" || tp.g === S.char) && (!tp.age || (S.age && tp.age.indexOf(+S.age) >= 0))) r.notes.push(tp.text); });
+    if (TRENDS && TRENDS.tips) {
+      var ok = TRENDS.tips.filter(function (tp) {
+        return tp.ev.indexOf(ev.id) >= 0 && (tp.g === "all" || tp.g === S.char) && (!tp.bands || (r.band >= tp.bands[0] && r.band <= tp.bands[1])) && (!tp.age || (S.age && tp.age.indexOf(+S.age) >= 0));
+      });
+      var own = ok.filter(function (t) { return t.age && t.ev.length < 7; }), gen = own.length || ["formal", "interview", "workout"].indexOf(ev.id) >= 0 ? [] : ok.filter(function (t) { return t.age && t.ev.length === 7; }).slice(0, 2);
+      own.concat(gen, ok.filter(function (t) { return t.bands; }), ok.filter(function (t) { return !t.age && !t.bands; })).slice(0, 6).forEach(function (t) { r.notes.push(t.text); });
+    }
   }
   function renderCloset() {
     var ul = $("clList"); ul.textContent = ""; $("clCount").textContent = closet.length;
@@ -644,10 +691,11 @@
   function loadTrends() {
     try {
       var get = function (f) { return fetch(f + "?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
-      Promise.all([get("trends.json"), get("guides.json")]).then(function (a) {
+      Promise.all([get("trends.json"), get("guides.json"), get("looks.json")]).then(function (a) {
         var t = a[0] && a[0].picks ? a[0] : null, g = a[1] && a[1].picks ? a[1] : null;
-        if (!t && !g) return;
-        TRENDS = { season: t ? t.season : "", updated: t ? t.updated : "", summary: t ? t.summary : "", sources: (t ? t.sources : []).concat(g ? g.sources : []), picks: (t ? t.picks : []).concat(g ? g.picks : []), tips: ((t && t.tips) || []).concat((g && g.tips) || []) };
+        var k = a[2] && a[2].looks ? a[2] : null; LOOKS = k;
+        if (!t && !g && !k) return;
+        TRENDS = { season: t ? t.season : "", updated: t ? t.updated : "", summary: t ? t.summary : "", sources: (t ? t.sources : []).concat(g ? g.sources : [], k ? k.sources : []), picks: (t ? t.picks : []).concat(g ? g.picks : []), tips: ((k && k.tips) || []).concat((g && g.tips) || [], (t && t.tips) || []) };
         renderLook();
       });
     } catch (e) {}
@@ -686,6 +734,20 @@
     var s2 = ev.label + "에는 " + core.join(", ") + " 조합을 추천드립니다.";
     var say = $("say"); say.textContent = ""; say.appendChild(el("span", null, s1)); say.appendChild(el("span", null, s2));
     lastText = s1 + " " + s2;
+    var lb = $("lookSrc"); lb.textContent = "";
+    if (r.lp) {
+      var lt = el("p", "calnote");
+      if (r.lp.look) {
+        lt.appendChild(el("strong", null, r.lp.look.name)); lt.appendChild(document.createTextNode(" · 참고: "));
+        r.lp.look.src.forEach(function (n, q) { var so = LOOKS.sources[n], a = el("a", null, so.title.split(" - ")[0]); a.href = so.url; a.target = "_blank"; a.rel = "noopener noreferrer"; if (q) lt.appendChild(document.createTextNode(", ")); lt.appendChild(a); });
+      } else lt.appendChild(el("strong", null, "이번 시즌 트렌드 조합"));
+      lb.appendChild(lt);
+      if (r.lp.n > 1) {
+        var nx = el("button", "btn ghost", "다른 코디 보기 (" + (r.lp.i + 1) + "/" + r.lp.n + ")"); nx.type = "button"; nx.id = "nextLook";
+        nx.addEventListener("click", function () { var k = lookKey(ev); lookOff[k] = (lookOff[k] || 0) + 1; renderLook(); $("nextLook").focus(); });
+        lb.appendChild(nx);
+      }
+    }
     var ul = $("items"); ul.textContent = "";
     r.items.forEach(function (it) {
       var li = el("li", it.none ? "none" : "");
@@ -714,7 +776,7 @@
     var pk = function (slot) { var m = r.items.filter(function (i) { return i.slot === slot && i.col; })[0]; return m ? enQ(m.col[0], m.nm) : ""; };
     var lookQ = [EN_EV[ev.id], S.char === "f" ? "women" : "men", S.age ? S.age + "s" : ""].filter(Boolean).join(" ");
     $("photo").href = imgSearch(lookQ);
-    var sn = $("stageNote"); if (sn) sn.textContent = (r.mineUsed || r.trendUsed) ? "캐릭터 이미지는 기본 추천 착장이에요. 아래 목록에는 " + (r.mineUsed ? "내 옷장" : "") + (r.mineUsed && r.trendUsed ? "과 " : "") + (r.trendUsed ? "이번 시즌 트렌드" : "") + "가 반영돼 있어요." : "";
+    var sn = $("stageNote"); if (sn) sn.textContent = (r.lp && r.lp.look) ? "캐릭터 이미지는 기본 추천 착장이에요. 오늘의 코디는 아래 목록을 보세요." : (r.mineUsed || r.trendUsed) ? "캐릭터 이미지는 기본 추천 착장이에요. 아래 목록에는 " + (r.mineUsed ? "내 옷장" : "") + (r.mineUsed && r.trendUsed ? "과 " : "") + (r.trendUsed ? "이번 시즌 트렌드" : "") + "가 반영돼 있어요." : "";
     var tc = $("trendCard"); if (tc) { tc.textContent = ""; if (TRENDS) { var h3 = el("h3", null, TRENDS.updated ? TRENDS.season + " 트렌드 (" + TRENDS.updated + " 업데이트)" : "착장 가이드"); tc.appendChild(h3); tc.appendChild(el("p", null, TRENDS.summary)); var sd = el("details", "srcs"), sp = el("p"); sd.appendChild(el("summary", null, "출처 " + TRENDS.sources.length + "곳 보기")); TRENDS.sources.forEach(function (so, i) { var a = el("a", null, so.title.split(" - ")[0]); a.href = so.url; a.target = "_blank"; a.rel = "noopener noreferrer"; if (i) sp.appendChild(document.createTextNode(" · ")); sp.appendChild(a); }); sd.appendChild(sp); tc.appendChild(sd); } }
     var nb = $("notes"); nb.textContent = "";
     if (r.notes.length) { var n = el("div", "note"); n.appendChild(el("h3", null, "참고")); var u = el("ul"); r.notes.forEach(function (t) { u.appendChild(el("li", null, t)); }); n.appendChild(u); nb.appendChild(n); }

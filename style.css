@@ -213,3 +213,9 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .agechips { display: flex; flex-wrap: wrap; gap: 8px; }
 .agechips button { padding: 8px 14px; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-radius: 999px; font: inherit; cursor: pointer; }
 .agechips button[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+
+.looksrc { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.looksrc:empty { display: none; }
+.looksrc p { margin: 0; flex: 1 1 180px; }
+.looksrc a { color: var(--accent); }
+.looksrc .btn { padding: 8px 12px; font-size: .8125rem; cursor: pointer; }

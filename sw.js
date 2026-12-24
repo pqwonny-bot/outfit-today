@@ -1,4 +1,4 @@
-var V = "of-v13", CORE = ["./", "index.html", "style.css?v=13", "app.js?v=13", "manifest.json", "icon-192.png", "icon-512.png", "trends.json", "guides.json"];
+var V = "of-v14", CORE = ["./", "index.html", "style.css?v=14", "app.js?v=14", "manifest.json", "icon-192.png", "icon-512.png", "trends.json", "guides.json", "looks.json"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(V).then(function (c) { return c.addAll(CORE).catch(function () {}); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== V; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener("fetch", function (e) {
