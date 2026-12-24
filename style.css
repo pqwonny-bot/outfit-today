@@ -219,3 +219,5 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .looksrc p { margin: 0; flex: 1 1 180px; }
 .looksrc a { color: var(--accent); }
 .looksrc .btn { padding: 8px 12px; font-size: .8125rem; cursor: pointer; }
+
+.items .nm a { color: inherit; text-decoration: underline; text-decoration-color: var(--line, #c9d2d6); text-underline-offset: 3px; }
