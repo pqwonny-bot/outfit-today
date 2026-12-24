@@ -207,3 +207,9 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .trendcard .srcs a { color: var(--accent); }
 
 .chk { display: flex; align-items: center; gap: 8px; font-size: .9375rem; }
+
+.wsub { margin: 4px 0 0; font-size: .9375rem; }
+.wnote { font-size: .75rem !important; }
+.agechips { display: flex; flex-wrap: wrap; gap: 8px; }
+.agechips button { padding: 8px 14px; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-radius: 999px; font: inherit; cursor: pointer; }
+.agechips button[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }

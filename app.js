@@ -371,6 +371,7 @@
     { id: "m", label: "남자", url: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_192159_33c2b309-a8d9-4805-847d-9a815cc62cc8.png" },
     { id: "f", label: "여자", url: "https://d8j0ntlcm91z4.cloudfront.net/user_3LTMHpByF9XJGrOgdHWRZNVO204/hf_20261224_192200_5b734da8-f7c1-4e1c-98ad-c8db3819ec82.png" }
   ];
+  S.age = null; sv = store("of.age"); if (/^(20|30|40|50)$/.test(sv || "")) S.age = sv;
   S.char = null; sv = store("of.char"); if (sv === "m" || sv === "f") S.char = sv;
   function charObj() { return CHARS.filter(function (c) { return c.id === S.char; })[0] || CHARS[0]; }
   function buildChars(boxId, after) {
@@ -389,6 +390,23 @@
       box.appendChild(bt);
     });
   }
+  var AGES = [["20", "20대"], ["30", "30대"], ["40", "40대"], ["50", "50대 이상"]];
+  function buildAge(id, after) {
+    var box = $(id); if (!box) return; box.textContent = "";
+    AGES.forEach(function (a) {
+      var b = el("button", null, a[1]); b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", S.age === a[0] ? "true" : "false");
+      b.addEventListener("click", function () {
+        S.age = a[0]; store("of.age", a[0]);
+        Array.prototype.forEach.call(box.children, function (x) { x.setAttribute("aria-checked", x === b ? "true" : "false"); });
+        buildAgeSync(id); renderLook(); if (after) after();
+      });
+      box.appendChild(b);
+    });
+  }
+  function buildAgeSync(except) {
+    ["welcomeAge", "ageBox"].forEach(function (id) { var bx = $(id); if (bx && id !== except) Array.prototype.forEach.call(bx.children, function (x, i) { x.setAttribute("aria-checked", AGES[i][0] === S.age ? "true" : "false"); }); });
+  }
+  function checkWelcome() { if (S.char && S.age) showWelcome(false); }
   function showWelcome(on) { var w = $("welcome"); if (w) w.hidden = !on; document.body.style.overflow = on ? "hidden" : ""; }
 
 
@@ -659,7 +677,7 @@
     oim.onerror = function () { if (oim.src !== CH.url) oim.src = CH.url; };
     fig.appendChild(oim);
     var pk = function (slot) { var m = r.items.filter(function (i) { return i.slot === slot && i.col; })[0]; return m ? enQ(m.col[0], m.nm) : ""; };
-    var lookQ = [pk("겉옷") || pk("상의"), EN_EV[ev.id]].filter(Boolean).join(" ");
+    var lookQ = [EN_EV[ev.id], S.char === "f" ? "women" : "men", S.age ? S.age + "s" : ""].filter(Boolean).join(" ");
     $("photo").href = imgSearch(lookQ);
     var sn = $("stageNote"); if (sn) sn.textContent = (r.mineUsed || r.trendUsed) ? "캐릭터 이미지는 기본 추천 착장이에요. 아래 목록에는 " + (r.mineUsed ? "내 옷장" : "") + (r.mineUsed && r.trendUsed ? "과 " : "") + (r.trendUsed ? "이번 시즌 트렌드" : "") + "가 반영돼 있어요." : "";
     var tc = $("trendCard"); if (tc) { tc.textContent = ""; if (TRENDS) { var h3 = el("h3", null, TRENDS.season + " 트렌드 (" + TRENDS.updated + " 업데이트)"); tc.appendChild(h3); tc.appendChild(el("p", null, TRENDS.summary)); var sp = el("p", "srcs", "출처: "); TRENDS.sources.slice(0, 4).forEach(function (so, i) { var a = el("a", null, so.title.split(" - ")[0]); a.href = so.url; a.target = "_blank"; a.rel = "noopener noreferrer"; if (i) sp.appendChild(document.createTextNode(" · ")); sp.appendChild(a); }); tc.appendChild(sp); } }
@@ -724,7 +742,7 @@
       } catch (e) { setStatus("위치를 가져오지 못했어요. 도시를 직접 골라 주세요."); }
       setTimeout(function () { if (!done) setStatus("위치를 가져오지 못했어요. 도시를 직접 골라 주세요."); }, 9000);
     });
-    buildEvents(); initCal(); initCloset(); loadTrends(); autoEv(); syncEvChips(); buildChars("chars"); buildChars("welcomeChars", function () { showWelcome(false); }); showWelcome(!S.char);
+    buildEvents(); initCal(); initCloset(); loadTrends(); autoEv(); syncEvChips(); buildChars("chars"); buildChars("welcomeChars", checkWelcome); buildAge("welcomeAge", checkWelcome); buildAge("ageBox"); showWelcome(!(S.char && S.age));
     buildSeg("conds", Object.keys(COND).map(function (k) { return [k, COND[k].label]; }), function () { return days[S.day].cond; }, function (v) { days[S.day].cond = v; days[S.day].src = "직접 입력"; renderWeather(); renderLook(); });
     Array.prototype.forEach.call($("conds").children, function (b, i) { b.dataset.c = Object.keys(COND)[i]; });
     buildSeg("sens", [[-1, "추위를 많이 타요"], [0, "비슷해요"], [1, "더위를 많이 타요"]], function () { return S.sens; }, function (v) { S.sens = v; store("of.sens", String(v)); renderWeather(); renderLook(); });
