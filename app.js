@@ -560,19 +560,60 @@
   }
   var LOOKS = null, lookOff = {};
   function lookKey(ev) { return S.day + "|" + ev.id + "|" + S.char + "|" + (S.age || ""); }
-  // 무신사 스탠다드 코디만 써요. 내 나이대에 인기 있는 상품이 많이 든 코디를 앞에 두고 날짜마다 바꿔요.
+  // 무신사 스탠다드 코디만 써요. 내 나이대에 인기 있는 상품이 많이 든 코디를 앞에 둬요.
   function popIds() { var a = S.age === "50" ? "40" : S.age; return (LOOKS && a && LOOKS.popular[S.char + a]) || []; }
   function popLabel() { return (S.age === "40" || S.age === "50" ? "40대 이상" : S.age + "대") + " " + (S.char === "f" ? "여성" : "남성") + " 인기 상품"; }
+  // 보여준 코디를 기기에 적어두고, 아직 안 보여준 코디 → 오래전에 보여준 코디 순으로 골라요. 전날 코디는 다시 나오지 않아요.
+  var hist = null, HADCHAR = !!S.char;
+  function dayNum() { var n = new Date(); return Math.floor((n.getTime() - n.getTimezoneOffset() * 6e4) / 864e5); }
+  function loadHist() {
+    if (hist) return hist;
+    try { hist = JSON.parse(store("of.hist") || "null"); } catch (e) {}
+    if (!hist || !hist.k) hist = { k: {}, since: HADCHAR ? dayNum() : 0 };
+    return hist;
+  }
+  function lookIds(l) { var o = []; for (var k in l.items) if (k !== "소품" && k !== "신발") o = o.concat(l.items[k].ids || []); return o; }
+  function lookPool(ev, band) {
+    var fit = function (id) { return LOOKS.looks.filter(function (l) { return l.g === S.char && l.ev.indexOf(id) >= 0 && band >= l.bands[0] && band <= l.bands[1]; }); };
+    var a = fit(ev.id), sub = { outing: "casual", casual: "outing" }[ev.id];
+    if (sub && a.length < 4) fit(sub).forEach(function (l) { if (a.indexOf(l) < 0) a.push(l); });
+    var pop = popIds(), score = function (l) { var n = 0; for (var k in l.items) (l.items[k].ids || []).forEach(function (i) { if (pop.indexOf(i) >= 0) n++; }); return n; };
+    return a.map(function (l, i) { return { l: l, s: score(l), i: i }; }).sort(function (x, y) { return y.s - x.s || x.i - y.i; });
+  }
+  function rankLooks(pool, seen) {
+    var last = {}, prev = null, prevIds = [];
+    seen.forEach(function (h) { last[h[1]] = h[0]; prev = h[1]; });
+    LOOKS.looks.forEach(function (l) { if (l.id === prev) prevIds = lookIds(l); });
+    var P = pool.map(function (x) { return { l: x.l, s: x.s, i: x.i, t: last[x.l.id] || 0, o: lookIds(x.l).filter(function (g) { return prevIds.indexOf(g) >= 0; }).length }; });
+    var ts = P.map(function (x) { return x.t; }).sort(function (x, y) { return x - y; }), cut = ts[0] === 0 ? 0 : ts[Math.max(0, Math.ceil(P.length / 2) - 1)];
+    P.forEach(function (x) { x.g = x.l.id === prev ? 2 : (x.t <= cut ? 0 : 1); });
+    return P.sort(function (x, y) { return x.g - y.g || (x.g ? x.t - y.t : 0) || x.o - y.o || y.s - x.s || x.t - y.t || x.i - y.i; }).map(function (x) { return x.l; });
+  }
   function lookPick(r, ev) {
     if (!S.trendOn || !LOOKS) return null;
-    var pop = popIds(), all = LOOKS.looks.filter(function (l) { return l.g === S.char && l.ev.indexOf(ev.id) >= 0 && r.band >= l.bands[0] && r.band <= l.bands[1]; });
-    if (!all.length) return null;
-    var score = function (l) { var n = 0; for (var k in l.items) (l.items[k].ids || []).forEach(function (i) { if (pop.indexOf(i) >= 0) n++; }); return n; };
-    all = all.map(function (l, i) { return { l: l, s: score(l), i: i }; }).sort(function (a, b) { return b.s - a.s || a.i - b.i; }).map(function (x) { return x.l; });
-    var now = new Date(), seed = Math.floor((now.getTime() - now.getTimezoneOffset() * 6e4) / 864e5) + S.day;
-    var top = Math.min(all.length, Math.max(2, Math.ceil(all.length / 2)));
-    var i = (seed % top + (lookOff[lookKey(ev)] || 0)) % all.length;
+    var H = loadHist(), key = S.char + "|" + (S.age || "") + "|" + ev.id, t0 = dayNum(), all = null;
+    var past = (H.k[key] || []).filter(function (h) { return h[0] < t0; }), cur = (H.k[key] || []).filter(function (h) { return h[0] === t0; })[0];
+    if (!past.length && H.since === t0) past = oldPicks(ev, t0);
+    for (var k = 0; k <= S.day; k++) {
+      var band = k === S.day ? r.band : recommend(days[k], ev, S.sens).band, pool = lookPool(ev, band);
+      if (!pool.length) { if (k === S.day) return null; continue; }
+      all = rankLooks(pool, past);
+      if (k === 0 && cur) { var c = all.filter(function (l) { return l.id === cur[1]; })[0]; if (c) all = [c].concat(all.filter(function (l) { return l !== c; })); }
+      if (k === 0 && (!cur || cur[1] !== all[0].id)) {
+        H.k[key] = past.concat([[t0, all[0].id]]).slice(-30); store("of.hist", JSON.stringify(H));
+      }
+      past = past.concat([[t0 + k, all[0].id]]);
+    }
+    var i = (lookOff[lookKey(ev)] || 0) % all.length;
     return { look: all[i], n: all.length, i: i };
+  }
+  // 이전 버전에서 어제·오늘 보여준 코디. 처음 한 번만 기록이 없을 때 써요.
+  function oldPicks(ev, t0) {
+    var band = recommend(days[0], ev, S.sens).band;
+    var P = lookPool(ev, band).map(function (x) { return x.l; }).filter(function (l) { return l.ev.indexOf(ev.id) >= 0 && +l.id.slice(1) <= 84; });
+    if (!P.length) return [];
+    var top = Math.min(P.length, Math.max(2, Math.ceil(P.length / 2)));
+    return [[t0 - 2, P[((t0 - 1) % top) % P.length].id], [t0 - 1, P[(t0 % top) % P.length].id]];
   }
   function setGoods(it, ids, why) {
     var pop = popIds();
