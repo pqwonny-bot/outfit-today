@@ -30,8 +30,9 @@
     snow: { label: "눈", phrase: "눈이 오는" }, storm: { label: "뇌우", phrase: "천둥·번개가 치는" }
   };
   var CITIES = [
-    ["서울", 37.57, 126.98], ["인천", 37.46, 126.71], ["부산", 35.18, 129.08], ["대구", 35.87, 128.6],
-    ["대전", 36.35, 127.38], ["광주", 35.16, 126.85], ["제주", 33.5, 126.53], ["뉴욕", 40.71, -74.01]
+    ["뉴욕", 40.71, -74.01], ["보스턴", 42.36, -71.06], ["워싱턴 D.C.", 38.91, -77.04], ["시카고", 41.88, -87.63],
+    ["애틀랜타", 33.75, -84.39], ["마이애미", 25.76, -80.19], ["휴스턴", 29.76, -95.37], ["덴버", 39.74, -104.99],
+    ["시애틀", 47.61, -122.33], ["샌프란시스코", 37.77, -122.42], ["로스앤젤레스", 34.05, -118.24], ["샌디에이고", 32.72, -117.16]
   ];
   var EVENTS = [
     { id: "biz", label: "출근·비즈니스", st: 0 }, { id: "date", label: "데이트", st: 0 },
@@ -864,7 +865,7 @@
       try {
         navigator.geolocation.getCurrentPosition(function (p) { done = true; var la = p.coords.latitude.toFixed(3), lo = p.coords.longitude.toFixed(3);
             $("where").textContent = "내 위치";
-            timeoutFetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + la + "&longitude=" + lo + "&localityLanguage=ko", 5000)
+            timeoutFetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + la + "&longitude=" + lo + "&localityLanguage=en", 5000)
               .then(function (g) { return g.locality || g.city || g.principalSubdivision || "내 위치"; }, function () { return "내 위치"; })
               .then(function (nm) { return loadLive(la, lo, nm); }); },
           function () { done = true; setStatus("위치를 가져오지 못했어요. 도시를 직접 골라 주세요."); }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
